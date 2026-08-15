@@ -63,15 +63,15 @@
 @font-face {
     font-family: "iconfont";
     src:
-        url("../font/iconfont.woff2?v=2026.08.03.14") format("woff2"),
-        url("../font/iconfont.woff?v=2026.08.03.14") format("woff"),
-        url("../font/iconfont.ttf?v=2026.08.03.14") format("truetype");
+        url("../font/iconfont.woff2?v=2026.08.03.15") format("woff2"),
+        url("../font/iconfont.woff?v=2026.08.03.15") format("woff"),
+        url("../font/iconfont.ttf?v=2026.08.03.15") format("truetype");
     font-display: swap;
 }
 
 @font-face {
     font-family: "MiSans UI";
-    src: url("../font/MiSans-UI.woff2?v=2026.08.03.14") format("woff2");
+    src: url("../font/MiSans-UI.woff2?v=2026.08.03.15") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -214,7 +214,10 @@ section {
     left: 0;
     width: 100%;
     height: calc(100% - 0px);
-    background-color: var(--body-background-color);
+    background:
+        radial-gradient(circle at 50% 36%, rgba(155, 231, 215, 0.08), transparent 32%),
+        radial-gradient(circle at 12% 100%, rgba(241, 210, 119, 0.07), transparent 36%),
+        #11171f;
     transition: .25s;
 }
 
@@ -458,8 +461,9 @@ html.perf-lite.is-booting::after {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
     padding: 0;
     border: 1px solid var(--glass-border);
     border-radius: 11px;
@@ -550,10 +554,10 @@ html.perf-lite.is-booting::after {
 
 .quick-launch-add {
     display: grid;
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     padding: 0;
-    flex: 0 0 34px;
+    flex: 0 0 36px;
     place-items: center;
     border: 1px dashed rgba(255, 255, 255, 0.34);
     border-radius: 11px;
@@ -570,6 +574,11 @@ html.perf-lite.is-booting::after {
     background: rgba(155, 231, 215, 0.14);
     color: #dffff8;
     transform: translateY(-2px);
+}
+
+.quick-launch-add:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.82);
+    outline-offset: 3px;
 }
 
 .quick-launch-add svg {
@@ -695,9 +704,9 @@ html.perf-lite.is-booting::after {
 
 .quick-launch-drop-placeholder {
     display: block;
-    width: 34px;
-    height: 34px;
-    flex: 0 0 34px;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
     box-sizing: border-box;
     border: 1px dashed rgba(155, 231, 215, 0.86);
     border-radius: 11px;
@@ -4093,15 +4102,16 @@ html.ios-standalone .bg-all {
     }
 
     .quick-launch-item {
-        width: 32px;
-        height: 32px;
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
         border-radius: 9px;
     }
 
     .quick-launch-add {
-        width: 32px;
-        height: 32px;
-        flex-basis: 32px;
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
         border-radius: 9px;
     }
 

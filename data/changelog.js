@@ -1,7 +1,27 @@
 window.SKSIR_CHANGELOG = {
-  "generatedAt": "2026-08-03T04:23:52.802Z",
+  "generatedAt": "2026-08-15T11:06:27.105Z",
   "source": "git",
   "entries": [
+    {
+      "hash": "本次更新",
+      "date": "2026-08-15",
+      "summary": "精修首页玻璃界面",
+      "details": [
+        "为壁纸失败场景增加渐变底色，放大快捷入口并补齐键盘焦点反馈"
+      ],
+      "tags": [
+        "improve"
+      ]
+    },
+    {
+      "hash": "529b505",
+      "date": "2026-08-03",
+      "summary": "同步设置字号修复审计记录",
+      "details": [],
+      "tags": [
+        "fix"
+      ]
+    },
     {
       "hash": "8822ffb",
       "date": "2026-08-03",
