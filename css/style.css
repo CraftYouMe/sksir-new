@@ -60,18 +60,309 @@
 /* ==========================================================================
    Fonts and icons
    ========================================================================== */
+html[data-sksir-theme="light"] {
+    color-scheme: light;
+    --body-background-color: #eaf0f4;
+    --main-text-color: #1b2a37;
+    --text-primary: rgba(20, 35, 48, 0.94);
+    --text-secondary: rgba(20, 35, 48, 0.70);
+    --text-muted: rgba(20, 35, 48, 0.52);
+    --color-primary: #167c73;
+    --color-primary-strong: #12675f;
+    --color-accent: #a06b12;
+    --color-danger: #bd3f49;
+    --glass-surface: rgba(255, 255, 255, 0.52);
+    --glass-surface-strong: rgba(255, 255, 255, 0.72);
+    --glass-surface-hover: rgba(255, 255, 255, 0.86);
+    --glass-border: rgba(20, 35, 48, 0.16);
+    --glass-border-strong: rgba(20, 35, 48, 0.28);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    --shadow-soft: 0 12px 34px rgba(38, 56, 71, 0.14);
+    --shadow-panel: 0 24px 70px rgba(38, 56, 71, 0.18);
+    --surface-card: rgba(255, 255, 255, 0.54);
+    --surface-card-hover: rgba(255, 255, 255, 0.72);
+    --surface-card-selected: rgba(155, 231, 215, 0.22);
+    --surface-control: rgba(255, 255, 255, 0.62);
+    --main-text-form-color: #1b2a37;
+    --main-text-form-hover-color: #10202c;
+    --main-background-color: rgba(255, 255, 255, 0.52);
+    --main-background-hover-color: rgba(255, 255, 255, 0.78);
+    --main-background-active-color: rgba(214, 230, 235, 0.86);
+    --main-button-color: rgba(255, 255, 255, 0.62);
+    --main-button-hover-color: rgba(255, 255, 255, 0.82);
+    --main-button-active-color: rgba(214, 230, 235, 0.86);
+    --main-input-color: rgba(255, 255, 255, 0.68);
+    --main-input-text-placeholder-color: rgba(20, 35, 48, 0.52);
+    --main-text-shadow: none;
+    --main-search-shadow: 0 0 20px rgba(38, 56, 71, 0.08);
+    --main-search-hover-shadow: 0 0 20px rgba(38, 56, 71, 0.16);
+    --border-bottom-color-hover: rgba(20, 35, 48, 0.42);
+    --border-bottom-color-active: #1b2a37;
+}
+
+@media (prefers-color-scheme: light) {
+    html[data-sksir-theme="system"] {
+        color-scheme: light;
+        --body-background-color: #eaf0f4;
+        --main-text-color: #1b2a37;
+        --text-primary: rgba(20, 35, 48, 0.94);
+        --text-secondary: rgba(20, 35, 48, 0.70);
+        --text-muted: rgba(20, 35, 48, 0.52);
+        --color-primary: #167c73;
+        --color-primary-strong: #12675f;
+        --color-accent: #a06b12;
+        --color-danger: #bd3f49;
+        --glass-surface: rgba(255, 255, 255, 0.52);
+        --glass-surface-strong: rgba(255, 255, 255, 0.72);
+        --glass-surface-hover: rgba(255, 255, 255, 0.86);
+        --glass-border: rgba(20, 35, 48, 0.16);
+        --glass-border-strong: rgba(20, 35, 48, 0.28);
+        --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+        --shadow-soft: 0 12px 34px rgba(38, 56, 71, 0.14);
+        --shadow-panel: 0 24px 70px rgba(38, 56, 71, 0.18);
+        --surface-card: rgba(255, 255, 255, 0.54);
+        --surface-card-hover: rgba(255, 255, 255, 0.72);
+        --surface-card-selected: rgba(155, 231, 215, 0.22);
+        --surface-control: rgba(255, 255, 255, 0.62);
+        --main-text-form-color: #1b2a37;
+        --main-text-form-hover-color: #10202c;
+        --main-background-color: rgba(255, 255, 255, 0.52);
+        --main-background-hover-color: rgba(255, 255, 255, 0.78);
+        --main-background-active-color: rgba(214, 230, 235, 0.86);
+        --main-button-color: rgba(255, 255, 255, 0.62);
+        --main-button-hover-color: rgba(255, 255, 255, 0.82);
+        --main-button-active-color: rgba(214, 230, 235, 0.86);
+        --main-input-color: rgba(255, 255, 255, 0.68);
+        --main-input-text-placeholder-color: rgba(20, 35, 48, 0.52);
+        --main-text-shadow: none;
+        --main-search-shadow: 0 0 20px rgba(38, 56, 71, 0.08);
+        --main-search-hover-shadow: 0 0 20px rgba(38, 56, 71, 0.16);
+        --border-bottom-color-hover: rgba(20, 35, 48, 0.42);
+        --border-bottom-color-active: #1b2a37;
+    }
+}
+
+/* Keep the bookmark toolbar inside narrow desktop viewports. The default six-row
+   panel remains intact; only the toolbar changes from an external pill to an
+   in-panel header when there is not enough horizontal room around the panel. */
+@media (max-width: 920px) {
+    .surface-shell {
+        width: calc(100vw - 16px);
+    }
+
+    .surface-shell > .mark {
+        width: 100%;
+    }
+
+    .mark .bookmark-navline {
+        top: 8px;
+        left: 0;
+        width: calc(100% - 16px);
+        max-width: none;
+        margin: 0 8px;
+        transform: none;
+    }
+
+    .mark .bookmark-navline > .tab {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .mark .bookmark-navline > .bookmark-head {
+        min-width: 0;
+        max-width: max-content;
+    }
+
+    .mark .products {
+        padding-top: 68px;
+    }
+}
+
+/* A tall six-row panel can still start near the top of a short laptop viewport.
+   Move only the toolbar into the panel there; keep the desktop panel width. */
+@media (min-width: 921px) and (max-height: 920px) {
+    .mark .bookmark-navline {
+        top: 8px;
+        left: 0;
+        width: calc(100% - 16px);
+        max-width: none;
+        margin: 0 8px;
+        transform: none;
+    }
+
+    .mark .products {
+        padding-top: 68px;
+    }
+}
+
+/* Light bookmark surfaces need their own contrast because the legacy cards were
+   tuned for a dark wallpaper and otherwise become nearly borderless. */
+html[data-sksir-theme="light"] .mark .bookmark-navline,
+html[data-sksir-theme="light"] .mark .category-row,
+html[data-sksir-theme="light"] .mark .quick,
+html[data-sksir-theme="light"] .mark .quicks,
+html[data-sksir-theme="light"] .mark .bookmark-add-card {
+    border-color: rgba(19, 35, 46, 0.24);
+    background: rgba(255, 255, 255, 0.78);
+    color: #13232e;
+    box-shadow: 0 10px 28px rgba(38, 56, 71, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+}
+
+html[data-sksir-theme="light"] .mark .bookmark-navline > .tab .tab-item,
+html[data-sksir-theme="light"] .mark .bookmark-navline .bookmark-search,
+html[data-sksir-theme="light"] .mark .bookmark-navline .status-check-btn,
+html[data-sksir-theme="light"] .mark .bookmark-navline #menu.bookmark-settings,
+html[data-sksir-theme="light"] .mark .bookmark-navline .bookmark-close {
+    border-color: rgba(19, 35, 46, 0.20);
+    color: rgba(19, 35, 46, 0.82);
+    background: rgba(248, 251, 253, 0.86);
+}
+
+html[data-sksir-theme="light"] .mark .bookmark-navline > .tab .tab-item.active {
+    border-color: rgba(22, 124, 115, 0.46);
+    background: rgba(155, 231, 215, 0.30);
+    color: #13232e;
+}
+
+html[data-sksir-theme="light"] .mark .quick .quick-title,
+html[data-sksir-theme="light"] .mark .quicks .quick-title,
+html[data-sksir-theme="light"] .mark .quick .quick-desc,
+html[data-sksir-theme="light"] .mark .quicks .quick-desc {
+    color: #13232e;
+    text-shadow: none;
+}
+
+html[data-sksir-theme="light"] .mark .quick .quick-desc,
+html[data-sksir-theme="light"] .mark .quicks .quick-desc {
+    color: rgba(19, 35, 46, 0.68);
+}
+
+@media (prefers-color-scheme: light) {
+    html[data-sksir-theme="system"] .mark .bookmark-navline,
+    html[data-sksir-theme="system"] .mark .category-row,
+    html[data-sksir-theme="system"] .mark .quick,
+    html[data-sksir-theme="system"] .mark .quicks,
+    html[data-sksir-theme="system"] .mark .bookmark-add-card {
+        border-color: rgba(19, 35, 46, 0.24);
+        background: rgba(255, 255, 255, 0.78);
+        color: #13232e;
+        box-shadow: 0 10px 28px rgba(38, 56, 71, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+    }
+
+    html[data-sksir-theme="system"] .mark .bookmark-navline > .tab .tab-item,
+    html[data-sksir-theme="system"] .mark .bookmark-navline .bookmark-search,
+    html[data-sksir-theme="system"] .mark .bookmark-navline .status-check-btn,
+    html[data-sksir-theme="system"] .mark .bookmark-navline #menu.bookmark-settings,
+    html[data-sksir-theme="system"] .mark .bookmark-navline .bookmark-close {
+        border-color: rgba(19, 35, 46, 0.20);
+        color: rgba(19, 35, 46, 0.82);
+        background: rgba(248, 251, 253, 0.86);
+    }
+
+    html[data-sksir-theme="system"] .mark .bookmark-navline > .tab .tab-item.active {
+        border-color: rgba(22, 124, 115, 0.46);
+        background: rgba(155, 231, 215, 0.30);
+        color: #13232e;
+    }
+
+    html[data-sksir-theme="system"] .mark .quick .quick-title,
+    html[data-sksir-theme="system"] .mark .quicks .quick-title,
+    html[data-sksir-theme="system"] .mark .quick .quick-desc,
+    html[data-sksir-theme="system"] .mark .quicks .quick-desc {
+        color: #13232e;
+        text-shadow: none;
+    }
+
+    html[data-sksir-theme="system"] .mark .quick .quick-desc,
+    html[data-sksir-theme="system"] .mark .quicks .quick-desc {
+        color: rgba(19, 35, 46, 0.68);
+    }
+}
+
+html[data-sksir-theme="light"] .bg-all {
+    background:
+        radial-gradient(circle at 50% 36%, rgba(22, 124, 115, 0.12), transparent 32%),
+        radial-gradient(circle at 12% 100%, rgba(160, 107, 18, 0.10), transparent 36%),
+        #eaf0f4;
+}
+
+html[data-sksir-theme="light"] .cover {
+    background-image: radial-gradient(rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.12) 100%), radial-gradient(rgba(255, 255, 255, 0) 33%, rgba(255, 255, 255, 0.20) 166%);
+}
+
+html[data-sksir-theme="light"] .all-search,
+html[data-sksir-theme="light"] .search-engine,
+html[data-sksir-theme="light"] .quick-launch-context-menu {
+    border-color: rgba(20, 35, 48, 0.16);
+    background: rgba(248, 251, 253, 0.72);
+    box-shadow: 0 14px 34px rgba(38, 56, 71, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+html[data-sksir-extension][data-sksir-theme="light"] body:not(.onsearch) .all-search,
+html[data-sksir-extension][data-sksir-theme="light"] .all-search:not(.sksir-extension-searching),
+html[data-sksir-extension][data-sksir-theme="light"] .search-engine,
+html[data-sksir-extension][data-sksir-theme="light"] .quick-launch-context-menu {
+    border-color: rgba(20, 35, 48, 0.16);
+    background: rgba(248, 251, 253, 0.72) !important;
+    box-shadow: 0 14px 34px rgba(38, 56, 71, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+html[data-sksir-theme="light"] #icon-se,
+html[data-sksir-theme="light"] #icon-sou,
+html[data-sksir-theme="light"] .quick-launch-context-name,
+html[data-sksir-theme="light"] .quick-launch-context-menu button {
+    color: rgba(20, 35, 48, 0.78);
+}
+
+@media (prefers-color-scheme: light) {
+    html[data-sksir-theme="system"] .bg-all {
+        background:
+            radial-gradient(circle at 50% 36%, rgba(22, 124, 115, 0.12), transparent 32%),
+            radial-gradient(circle at 12% 100%, rgba(160, 107, 18, 0.10), transparent 36%),
+            #eaf0f4;
+    }
+
+    html[data-sksir-theme="system"] .cover {
+        background-image: radial-gradient(rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.12) 100%), radial-gradient(rgba(255, 255, 255, 0) 33%, rgba(255, 255, 255, 0.20) 166%);
+    }
+
+    html[data-sksir-theme="system"] .all-search,
+    html[data-sksir-theme="system"] .search-engine,
+    html[data-sksir-theme="system"] .quick-launch-context-menu {
+        border-color: rgba(20, 35, 48, 0.16);
+        background: rgba(248, 251, 253, 0.72);
+        box-shadow: 0 14px 34px rgba(38, 56, 71, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    }
+
+    html[data-sksir-extension][data-sksir-theme="system"] body:not(.onsearch) .all-search,
+    html[data-sksir-extension][data-sksir-theme="system"] .all-search:not(.sksir-extension-searching),
+    html[data-sksir-extension][data-sksir-theme="system"] .search-engine,
+    html[data-sksir-extension][data-sksir-theme="system"] .quick-launch-context-menu {
+        border-color: rgba(20, 35, 48, 0.16);
+        background: rgba(248, 251, 253, 0.72) !important;
+        box-shadow: 0 14px 34px rgba(38, 56, 71, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    }
+
+    html[data-sksir-theme="system"] #icon-se,
+    html[data-sksir-theme="system"] #icon-sou,
+    html[data-sksir-theme="system"] .quick-launch-context-name,
+    html[data-sksir-theme="system"] .quick-launch-context-menu button {
+        color: rgba(20, 35, 48, 0.78);
+    }
+}
+
 @font-face {
     font-family: "iconfont";
     src:
-        url("../font/iconfont.woff2?v=2026.08.15.1") format("woff2"),
-        url("../font/iconfont.woff?v=2026.08.15.1") format("woff"),
-        url("../font/iconfont.ttf?v=2026.08.15.1") format("truetype");
+        url("../font/iconfont.woff2?v=2026.08.15.2") format("woff2"),
+        url("../font/iconfont.woff?v=2026.08.15.2") format("woff"),
+        url("../font/iconfont.ttf?v=2026.08.15.2") format("truetype");
     font-display: swap;
 }
 
 @font-face {
     font-family: "MiSans UI";
-    src: url("../font/MiSans-UI.woff2?v=2026.08.15.1") format("woff2");
+    src: url("../font/MiSans-UI.woff2?v=2026.08.15.2") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -6400,4 +6691,228 @@ html[data-bookmark-rows="6"] { --bookmark-panel-height: 790px; }
 /* 防止滚动规则改变工具栏原有的外悬位置。 */
 .mark .bookmark-navline {
     z-index: 20;
+}
+
+/* Keep the bookmark toolbar inside narrow desktop viewports. The default six-row
+   panel remains intact; only the toolbar changes from an external pill to an
+   in-panel header when there is not enough horizontal room around the panel. */
+@media (max-width: 920px) {
+    .surface-shell {
+        width: calc(100vw - 16px);
+    }
+
+    .surface-shell > .mark {
+        width: 100%;
+    }
+
+    .mark .bookmark-navline {
+        top: 8px;
+        left: 0;
+        width: calc(100% - 16px);
+        max-width: none;
+        margin: 0 8px;
+        transform: none;
+    }
+
+    .mark .bookmark-navline > .tab {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .mark .bookmark-navline > .bookmark-head {
+        min-width: 0;
+        max-width: max-content;
+    }
+
+    .mark .products {
+        padding-top: 68px;
+    }
+}
+
+/* Light bookmark surfaces need their own contrast because the legacy cards were
+   tuned for a dark wallpaper and otherwise become nearly borderless. */
+html[data-sksir-theme="light"] .mark .bookmark-navline,
+html[data-sksir-theme="light"] .mark .category-row,
+html[data-sksir-theme="light"] .mark .quick,
+html[data-sksir-theme="light"] .mark .quicks,
+html[data-sksir-theme="light"] .mark .bookmark-add-card {
+    border-color: rgba(19, 35, 46, 0.24);
+    background: rgba(255, 255, 255, 0.78);
+    color: #13232e;
+    box-shadow: 0 10px 28px rgba(38, 56, 71, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+}
+
+html[data-sksir-theme="light"] .mark .bookmark-navline > .tab .tab-item,
+html[data-sksir-theme="light"] .mark .bookmark-navline .bookmark-search,
+html[data-sksir-theme="light"] .mark .bookmark-navline .status-check-btn,
+html[data-sksir-theme="light"] .mark .bookmark-navline #menu.bookmark-settings,
+html[data-sksir-theme="light"] .mark .bookmark-navline .bookmark-close {
+    border-color: rgba(19, 35, 46, 0.20);
+    color: rgba(19, 35, 46, 0.82);
+    background: rgba(248, 251, 253, 0.86);
+}
+
+html[data-sksir-theme="light"] .mark .bookmark-navline > .tab .tab-item.active {
+    border-color: rgba(22, 124, 115, 0.46);
+    background: rgba(155, 231, 215, 0.30);
+    color: #13232e;
+}
+
+html[data-sksir-theme="light"] .mark .quick .quick-title,
+html[data-sksir-theme="light"] .mark .quicks .quick-title,
+html[data-sksir-theme="light"] .mark .quick .quick-desc,
+html[data-sksir-theme="light"] .mark .quicks .quick-desc {
+    color: #13232e;
+    text-shadow: none;
+}
+
+html[data-sksir-theme="light"] .mark .quick .quick-desc,
+html[data-sksir-theme="light"] .mark .quicks .quick-desc {
+    color: rgba(19, 35, 46, 0.68);
+}
+
+@media (prefers-color-scheme: light) {
+    html[data-sksir-theme="system"] .mark .bookmark-navline,
+    html[data-sksir-theme="system"] .mark .category-row,
+    html[data-sksir-theme="system"] .mark .quick,
+    html[data-sksir-theme="system"] .mark .quicks,
+    html[data-sksir-theme="system"] .mark .bookmark-add-card {
+        border-color: rgba(19, 35, 46, 0.24);
+        background: rgba(255, 255, 255, 0.78);
+        color: #13232e;
+        box-shadow: 0 10px 28px rgba(38, 56, 71, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+    }
+
+    html[data-sksir-theme="system"] .mark .bookmark-navline > .tab .tab-item,
+    html[data-sksir-theme="system"] .mark .bookmark-navline .bookmark-search,
+    html[data-sksir-theme="system"] .mark .bookmark-navline .status-check-btn,
+    html[data-sksir-theme="system"] .mark .bookmark-navline #menu.bookmark-settings,
+    html[data-sksir-theme="system"] .mark .bookmark-navline .bookmark-close {
+        border-color: rgba(19, 35, 46, 0.20);
+        color: rgba(19, 35, 46, 0.82);
+        background: rgba(248, 251, 253, 0.86);
+    }
+
+    html[data-sksir-theme="system"] .mark .bookmark-navline > .tab .tab-item.active {
+        border-color: rgba(22, 124, 115, 0.46);
+        background: rgba(155, 231, 215, 0.30);
+        color: #13232e;
+    }
+
+    html[data-sksir-theme="system"] .mark .quick .quick-title,
+    html[data-sksir-theme="system"] .mark .quicks .quick-title,
+    html[data-sksir-theme="system"] .mark .quick .quick-desc,
+    html[data-sksir-theme="system"] .mark .quicks .quick-desc {
+        color: #13232e;
+        text-shadow: none;
+    }
+
+    html[data-sksir-theme="system"] .mark .quick .quick-desc,
+    html[data-sksir-theme="system"] .mark .quicks .quick-desc {
+        color: rgba(19, 35, 46, 0.68);
+    }
+}
+
+/* A tall six-row panel can still start near the top of a short laptop viewport.
+   Move only the toolbar into the panel there; keep the desktop panel width. */
+@media (min-width: 921px) and (max-height: 920px) {
+    .mark .bookmark-navline {
+        top: 8px;
+        left: 0;
+        width: calc(100% - 16px);
+        max-width: none;
+        margin: 0 8px;
+        transform: none;
+    }
+
+    .mark .products {
+        padding-top: 68px;
+    }
+}
+
+/* Theme surfaces must win over the legacy desktop rules above. */
+html[data-sksir-theme="light"] .mark .category-item {
+    color: rgba(19, 35, 46, 0.72);
+}
+
+html[data-sksir-theme="light"] .mark .category-item.active {
+    color: #13232e;
+    background: rgba(155, 231, 215, 0.34);
+    box-shadow: inset 0 0 0 1px rgba(22, 124, 115, 0.18);
+}
+
+html[data-sksir-theme="light"] .mark .category-anim-bg {
+    background: rgba(155, 231, 215, 0.30);
+    box-shadow: inset 0 0 0 1px rgba(22, 124, 115, 0.16);
+}
+
+@media (prefers-color-scheme: light) {
+    html[data-sksir-theme="system"] .mark .category-item {
+        color: rgba(19, 35, 46, 0.72);
+    }
+
+    html[data-sksir-theme="system"] .mark .category-item.active {
+        color: #13232e;
+        background: rgba(155, 231, 215, 0.34);
+        box-shadow: inset 0 0 0 1px rgba(22, 124, 115, 0.18);
+    }
+
+    html[data-sksir-theme="system"] .mark .category-anim-bg {
+        background: rgba(155, 231, 215, 0.30);
+        box-shadow: inset 0 0 0 1px rgba(22, 124, 115, 0.16);
+    }
+}
+
+html[data-sksir-theme="light"] .bg-all {
+    background:
+        radial-gradient(circle at 50% 36%, rgba(22, 124, 115, 0.12), transparent 32%),
+        radial-gradient(circle at 12% 100%, rgba(160, 107, 18, 0.10), transparent 36%),
+        #eaf0f4;
+}
+
+html[data-sksir-theme="light"] .cover {
+    background-image: radial-gradient(rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.12) 100%), radial-gradient(rgba(255, 255, 255, 0) 33%, rgba(255, 255, 255, 0.20) 166%);
+}
+
+html[data-sksir-theme="light"] .all-search,
+html[data-sksir-theme="light"] .search-engine,
+html[data-sksir-theme="light"] .quick-launch-context-menu {
+    border-color: rgba(20, 35, 48, 0.16);
+    background: rgba(248, 251, 253, 0.72);
+    box-shadow: 0 14px 34px rgba(38, 56, 71, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+html[data-sksir-theme="light"] #icon-se,
+html[data-sksir-theme="light"] #icon-sou,
+html[data-sksir-theme="light"] .quick-launch-context-name,
+html[data-sksir-theme="light"] .quick-launch-context-menu button {
+    color: rgba(20, 35, 48, 0.78);
+}
+
+@media (prefers-color-scheme: light) {
+    html[data-sksir-theme="system"] .bg-all {
+        background:
+            radial-gradient(circle at 50% 36%, rgba(22, 124, 115, 0.12), transparent 32%),
+            radial-gradient(circle at 12% 100%, rgba(160, 107, 18, 0.10), transparent 36%),
+            #eaf0f4;
+    }
+
+    html[data-sksir-theme="system"] .cover {
+        background-image: radial-gradient(rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0.12) 100%), radial-gradient(rgba(255, 255, 255, 0) 33%, rgba(255, 255, 255, 0.20) 166%);
+    }
+
+    html[data-sksir-theme="system"] .all-search,
+    html[data-sksir-theme="system"] .search-engine,
+    html[data-sksir-theme="system"] .quick-launch-context-menu {
+        border-color: rgba(20, 35, 48, 0.16);
+        background: rgba(248, 251, 253, 0.72);
+        box-shadow: 0 14px 34px rgba(38, 56, 71, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    }
+
+    html[data-sksir-theme="system"] #icon-se,
+    html[data-sksir-theme="system"] #icon-sou,
+    html[data-sksir-theme="system"] .quick-launch-context-name,
+    html[data-sksir-theme="system"] .quick-launch-context-menu button {
+        color: rgba(20, 35, 48, 0.78);
+    }
 }

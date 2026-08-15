@@ -1,5 +1,10 @@
 (function () {
   var bookmarkRowsKey = "sksir-bookmark-visible-rows";
+  var themeKey = "sksir-theme";
+  var importFileLimit = 8 * 1024 * 1024;
+  var importStorageLimit = 4.5 * 1024 * 1024;
+  var actionConfirmState = null;
+  var actionConfirmTrigger = null;
 
   function normalizeBookmarkRows(value) {
     var rows = parseInt(value, 10);
@@ -36,37 +41,11 @@
   }
 
   var settingsGroups = {
-    search: {
-      tabs: [
-        { page: "search", label: "搜索引擎" },
-        { page: "search-behavior", label: "搜索行为" }
-      ]
-    },
-    appearance: {
-      tabs: [
-        { page: "performance", label: "动画" },
-        { page: "theme", label: "主题" },
-        { page: "background", label: "背景" }
-      ]
-    },
-    navigation: {
-      tabs: [
-        { page: "quick-launch", label: "快捷入口" },
-        { page: "bookmarks", label: "收藏中心" }
-      ]
-    },
-    reset: {
-      tabs: [
-        { page: "reset", label: "重置与恢复" }
-      ]
-    },
-    about: {
-      tabs: [
-        { page: "about", label: "关于本站" },
-        { page: "data", label: "数据管理" },
-        { page: "changelog", label: "更新日志" }
-      ]
-    }
+    search: { pages: ["search", "search-behavior"] },
+    appearance: { pages: ["performance", "theme", "background"] },
+    navigation: { pages: ["quick-launch", "bookmarks"] },
+    reset: { pages: ["reset"] },
+    about: { pages: ["about", "data", "changelog"] }
   };
 
   var changelogLoadPromise = null;
@@ -83,6 +62,77 @@
     if (className) element.className = className;
     element.textContent = text;
     return element;
+  }
+
+  function normalizeTheme(value) {
+    return value === "light" || value === "system" || value === "dark" ? value : "dark";
+  }
+
+  function themeLabel(value) {
+    return value === "light" ? "浅色" : value === "system" ? "跟随系统" : "深色";
+  }
+
+  function applyTheme(value, persist) {
+    var theme = normalizeTheme(value);
+    document.documentElement.setAttribute("data-sksir-theme", theme);
+    document.documentElement.style.colorScheme = theme === "system" ? "light dark" : theme;
+    if (persist) {
+      try {
+        localStorage.setItem(themeKey, theme);
+      } catch (error) {}
+    }
+    document.querySelectorAll("input[name='sksir-theme']").forEach(function (input) {
+      input.checked = input.value === theme;
+      var choice = input.closest(".settings-theme-choice");
+      if (choice) choice.classList.toggle("is-selected", input.checked);
+    });
+    var description = document.getElementById("settings-theme-description");
+    if (description) description.textContent = "当前使用" + themeLabel(theme) + "主题。";
+    var themeColor = document.querySelector("meta[name='theme-color']");
+    if (themeColor) {
+      var isLight = theme === "light" || (theme === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+      themeColor.setAttribute("content", isLight ? "#eaf0f4" : "#333333");
+    }
+  }
+
+  function getActionConfirmDialog() {
+    return document.getElementById("settings-action-confirm-dialog");
+  }
+
+  function closeActionConfirm() {
+    var dialog = getActionConfirmDialog();
+    if (!dialog) return;
+    dialog.classList.remove("is-visible");
+    var trigger = actionConfirmTrigger;
+    actionConfirmState = null;
+    actionConfirmTrigger = null;
+    window.setTimeout(function () {
+      if (!dialog.classList.contains("is-visible")) dialog.hidden = true;
+    }, 220);
+    if (trigger && document.contains(trigger)) trigger.focus({ preventScroll: true });
+  }
+
+  function openActionConfirm(options, trigger) {
+    var dialog = getActionConfirmDialog();
+    if (!dialog) return;
+    var kicker = document.getElementById("settings-action-confirm-kicker");
+    var title = document.getElementById("settings-action-confirm-title");
+    var description = document.getElementById("settings-action-confirm-description");
+    var submit = document.getElementById("settings-action-confirm-submit");
+    if (kicker) kicker.textContent = options.kicker || "本机数据";
+    if (title) title.textContent = options.title || "确认继续？";
+    if (description) description.textContent = options.message || "";
+    if (submit) {
+      submit.textContent = options.confirmLabel || "确认";
+      submit.className = options.confirmClass || "danger";
+    }
+    actionConfirmState = options;
+    actionConfirmTrigger = trigger || document.activeElement;
+    dialog.hidden = false;
+    void dialog.offsetWidth;
+    dialog.classList.add("is-visible");
+    var sheet = dialog.querySelector(".settings-confirm-sheet");
+    if (sheet) sheet.focus({ preventScroll: true });
   }
 
   function renderChangelog() {
@@ -223,25 +273,6 @@
     });
   }
 
-  function showSettingsPage(page) {
-    var targetGroup = Object.keys(settingsGroups).find(function (group) {
-      return settingsGroups[group].tabs.some(function (tab) {
-        return tab.page === page;
-      });
-    });
-    if (targetGroup) showSettingsGroup(targetGroup);
-    if (page === "changelog") loadChangelog();
-    if (page === "bookmarks") prepareBookmarkSettings();
-    if (page === "background") prepareWallpaperSettings();
-    var panel = document.querySelector('[data-settings-panel="' + page + '"]');
-    var content = document.querySelector(".set .productss");
-    if (panel && content) {
-      requestAnimationFrame(function () {
-        content.scrollTo({ top: Math.max(0, panel.offsetTop - 8), behavior: "smooth" });
-      });
-    }
-  }
-
   function prepareWallpaperSettings() {
     var loadWallpaper = typeof window.ensureWallpaperSettingsLoaded === "function"
       ? window.ensureWallpaperSettingsLoaded()
@@ -259,32 +290,16 @@
     });
   }
 
-  function renderSettingsTabs(config) {
-    var tabList = document.getElementById("settings-page-tabs");
-    if (!tabList) return;
-    var fragment = document.createDocumentFragment();
-    config.tabs.forEach(function (tab, index) {
-      var button = document.createElement("button");
-      button.type = "button";
-      button.className = "settings-page-tab" + (index === 0 ? " is-active" : "");
-      button.setAttribute("data-settings-page", tab.page);
-      button.setAttribute("role", "tab");
-      button.setAttribute("aria-selected", index === 0 ? "true" : "false");
-      button.textContent = tab.label;
-      fragment.appendChild(button);
-    });
-    tabList.replaceChildren(fragment);
-  }
-
   function showSettingsGroup(group) {
     var config = settingsGroups[group];
     if (!config) return;
     document.querySelectorAll("[data-settings-group]").forEach(function (item) {
-      item.classList.toggle("is-active", item.getAttribute("data-settings-group") === group);
+      var active = item.getAttribute("data-settings-group") === group;
+      item.classList.toggle("is-active", active);
+      if (active) item.setAttribute("aria-current", "page");
+      else item.removeAttribute("aria-current");
     });
-    var pages = config.tabs.map(function (tab) { return tab.page; });
-    var tabList = document.getElementById("settings-page-tabs");
-    if (tabList) tabList.replaceChildren();
+    var pages = config.pages;
     document.querySelectorAll("[data-settings-panel]").forEach(function (panel) {
       var selected = pages.indexOf(panel.getAttribute("data-settings-panel")) !== -1;
       panel.classList.toggle("selected", selected);
@@ -301,6 +316,7 @@
 
   function exportData() {
     var storage = {};
+    var versionElement = document.getElementById("app-version");
     for (var index = 0; index < localStorage.length; index += 1) {
       var key = localStorage.key(index);
       if (key && (key.indexOf("sksir-") === 0 || key === "bg_img_last_src")) {
@@ -308,6 +324,9 @@
       }
     }
     var payload = {
+      format: "sksir-settings",
+      schemaVersion: 1,
+      appVersion: versionElement ? versionElement.getAttribute("data-version") || "" : "",
       exportedAt: new Date().toISOString(),
       localStorage: storage,
       cookies: {
@@ -324,43 +343,150 @@
   }
 
   function resetData() {
-    if (!window.confirm("确定重置本机设置？")) return;
-    Object.keys(localStorage).forEach(function (key) {
-      if (key.indexOf("sksir-") === 0 || key === "bg_img_last_src") localStorage.removeItem(key);
+    openActionConfirm({
+      kicker: "本机数据",
+      title: "重置本机数据？",
+      message: "将清除当前浏览器保存的搜索、壁纸、快捷入口和收藏设置，并重新加载页面。此操作不能恢复。",
+      confirmLabel: "确认重置",
+      onConfirm: function () {
+        Object.keys(localStorage).forEach(function (key) {
+          if (key.indexOf("sksir-") === 0 || key === "bg_img_last_src") localStorage.removeItem(key);
+        });
+        ["se_list", "se_default", "bg_img"].forEach(function (key) { Cookies.remove(key); });
+        window.location.reload();
+      }
     });
-    ["se_list", "se_default", "bg_img"].forEach(function (key) { Cookies.remove(key); });
-    window.location.reload();
   }
 
-  function importData(file) {
+  function readFileText(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(String(reader.result || "")); };
+      reader.onerror = function () { reject(new Error("文件读取失败")); };
+      reader.readAsText(file);
+    });
+  }
+
+  function byteLength(value) {
+    return new Blob([String(value == null ? "" : value)]).size;
+  }
+
+  function storageBytes() {
+    var total = 0;
+    for (var index = 0; index < localStorage.length; index += 1) {
+      var key = localStorage.key(index);
+      total += byteLength(key) + byteLength(localStorage.getItem(key));
+    }
+    return total;
+  }
+
+  function isValidAppVersion(value) {
+    return /^\d{4}\.\d{2}\.\d{2}\.\d+$/.test(String(value || ""));
+  }
+
+  function compareAppVersions(left, right) {
+    var a = String(left).split(".").map(Number);
+    var b = String(right).split(".").map(Number);
+    for (var index = 0; index < Math.max(a.length, b.length); index += 1) {
+      if ((a[index] || 0) !== (b[index] || 0)) return (a[index] || 0) - (b[index] || 0);
+    }
+    return 0;
+  }
+
+  async function validateImport(file) {
+    if (!file || !file.size) throw new Error("配置文件为空");
+    if (file.size > importFileLimit) throw new Error("配置文件超过 8 MB，无法导入");
+    var payload;
+    try {
+      payload = JSON.parse(await readFileText(file));
+    } catch (error) {
+      throw new Error("无法读取此配置文件");
+    }
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      throw new Error("配置文件格式不正确");
+    }
+    var isLegacy = !Object.prototype.hasOwnProperty.call(payload, "format");
+    if (!isLegacy && (payload.format !== "sksir-settings" || payload.schemaVersion !== 1)) {
+      throw new Error("配置文件版本不受支持");
+    }
+    if (!isLegacy && !isValidAppVersion(payload.appVersion)) {
+      throw new Error("配置文件缺少有效版本信息");
+    }
+    var versionElement = document.getElementById("app-version");
+    var currentVersion = versionElement ? versionElement.getAttribute("data-version") || "" : "";
+    if (!isLegacy && isValidAppVersion(currentVersion) && compareAppVersions(payload.appVersion, currentVersion) > 0) {
+      throw new Error("配置文件来自更新的版本，请先升级当前页面");
+    }
+    if (!payload.localStorage || typeof payload.localStorage !== "object" || Array.isArray(payload.localStorage) ||
+        !payload.cookies || typeof payload.cookies !== "object" || Array.isArray(payload.cookies)) {
+      throw new Error("配置文件缺少本机数据或 Cookie 数据");
+    }
+    var incomingBytes = 0;
+    var replacementBytes = 0;
+    Object.keys(payload.localStorage).forEach(function (key) {
+      var value = payload.localStorage[key];
+      if (!(key.indexOf("sksir-") === 0 || key === "bg_img_last_src")) throw new Error("配置文件包含不支持的数据项");
+      if (value !== null && !["string", "number", "boolean"].includes(typeof value)) {
+        throw new Error("配置文件中的数据类型不正确");
+      }
+      incomingBytes += byteLength(key) + byteLength(value);
+      if (localStorage.getItem(key) !== null) replacementBytes += byteLength(key) + byteLength(localStorage.getItem(key));
+    });
+    ["se_list", "se_default", "bg_img"].forEach(function (key) {
+      if (payload.cookies[key] !== undefined && typeof payload.cookies[key] !== "string") {
+        throw new Error("配置文件中的 Cookie 数据不正确");
+      }
+    });
+    var projectedBytes = storageBytes() - replacementBytes + incomingBytes;
+    if (projectedBytes > importStorageLimit) throw new Error("导入后本机存储空间不足，请减少壁纸或收藏数据后重试");
+    if (navigator.storage && navigator.storage.estimate) {
+      var estimate = await navigator.storage.estimate();
+      var available = Number(estimate.quota || 0) - Number(estimate.usage || 0) + replacementBytes;
+      if (available > 0 && incomingBytes > available) throw new Error("浏览器可用存储空间不足，无法完成导入");
+    }
+    return { payload: payload, isLegacy: isLegacy, incomingBytes: incomingBytes };
+  }
+
+  async function importData(file) {
     if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function () {
-      var payload;
-      try {
-        payload = JSON.parse(reader.result);
-      } catch (error) {
-        iziToast.show({ timeout: 2400, message: "无法读取此配置文件" });
-        return;
-      }
-      if (!payload || typeof payload.localStorage !== "object" || typeof payload.cookies !== "object") {
-        iziToast.show({ timeout: 2400, message: "配置文件格式不正确" });
-        return;
-      }
-      if (!window.confirm("导入会覆盖同名本机设置，是否继续？")) return;
-      Object.keys(payload.localStorage).forEach(function (key) {
-        if (key.indexOf("sksir-") === 0 || key === "bg_img_last_src") {
-          localStorage.setItem(key, String(payload.localStorage[key]));
+    var result;
+    try {
+      result = await validateImport(file);
+    } catch (error) {
+      iziToast.show({ timeout: 2600, message: error.message || "配置文件校验失败" });
+      return;
+    }
+    var versionLabel = result.isLegacy ? "旧版兼容格式" : "版本 " + result.payload.appVersion;
+    openActionConfirm({
+      kicker: "本机数据",
+      title: "导入本机数据？",
+      message: "已通过文件结构、" + versionLabel + "、文件大小和存储空间校验。导入约 " +
+        (result.incomingBytes / 1024).toFixed(1) + " KB，并覆盖同名本机设置。",
+      confirmLabel: "确认导入",
+      confirmClass: "primary",
+      onConfirm: function () {
+        var payload = result.payload;
+        var previous = {};
+        Object.keys(payload.localStorage).forEach(function (key) {
+          previous[key] = localStorage.getItem(key);
+        });
+        try {
+          Object.keys(payload.localStorage).forEach(function (key) {
+            localStorage.setItem(key, String(payload.localStorage[key]));
+          });
+          ["se_list", "se_default", "bg_img"].forEach(function (key) {
+            if (typeof payload.cookies[key] === "string") Cookies.set(key, payload.cookies[key], { expires: 36500 });
+          });
+          window.location.reload();
+        } catch (error) {
+          Object.keys(previous).forEach(function (key) {
+            if (previous[key] === null) localStorage.removeItem(key);
+            else localStorage.setItem(key, previous[key]);
+          });
+          iziToast.show({ timeout: 2600, message: "导入失败，本机存储空间不足" });
         }
-      });
-      ["se_list", "se_default", "bg_img"].forEach(function (key) {
-        if (typeof payload.cookies[key] === "string") {
-          Cookies.set(key, payload.cookies[key], { expires: 36500 });
-        }
-      });
-      window.location.reload();
-    };
-    reader.readAsText(file);
+      }
+    });
   }
 
   function engineField(name) {
@@ -394,19 +520,14 @@
     if (dialog.open) dialog.close();
   }
 
-  function confirmToast(message, action) {
-    iziToast.show({
-      timeout: 8000,
+  function confirmToast(message, action, title) {
+    openActionConfirm({
+      kicker: "搜索设置",
+      title: title || "确认继续？",
       message: message,
-      buttons: [
-        ["<button>确认</button>", function (instance, toast) {
-          action();
-          instance.hide({ transitionOut: "flipOutX" }, toast, "buttonName");
-        }, true],
-        ["<button>取消</button>", function (instance, toast) {
-          instance.hide({ transitionOut: "flipOutX" }, toast, "buttonName");
-        }]
-      ]
+      confirmLabel: "确认",
+      confirmClass: "danger",
+      onConfirm: action
     });
   }
 
@@ -488,15 +609,14 @@
       showSettingsGroup(primaryItem.getAttribute("data-settings-group"));
       return;
     }
-    var pageItem = event.target.closest("[data-settings-page]");
-    if (pageItem) {
-      showSettingsPage(pageItem.getAttribute("data-settings-page"));
+    if (event.target.closest("[data-settings-action-close]")) {
+      closeActionConfirm();
       return;
     }
-    var jumpItem = event.target.closest("[data-settings-jump]");
-    if (jumpItem) {
-      showSettingsGroup("navigation");
-      showSettingsPage(jumpItem.getAttribute("data-settings-jump"));
+    if (event.target.closest("#settings-action-confirm-submit")) {
+      var confirmAction = actionConfirmState && actionConfirmState.onConfirm;
+      closeActionConfirm();
+      if (typeof confirmAction === "function") confirmAction();
       return;
     }
     if (event.target.closest(".settings-open-bookmarks")) {
@@ -601,6 +721,10 @@
   });
 
   document.addEventListener("change", function (event) {
+    if (event.target.name === "sksir-theme") {
+      applyTheme(event.target.value, true);
+      return;
+    }
     if (event.target.id === "bookmark-visible-rows") {
       applyBookmarkRows(event.target.value, true);
       return;
@@ -611,8 +735,28 @@
     }
   });
 
+  document.addEventListener("keydown", function (event) {
+    var dialog = getActionConfirmDialog();
+    if (!dialog || dialog.hidden || event.key !== "Escape") return;
+    event.preventDefault();
+    closeActionConfirm();
+  });
+
   function initializeSettings() {
     organize();
+    var storedTheme = "dark";
+    try {
+      storedTheme = localStorage.getItem(themeKey) || document.documentElement.getAttribute("data-sksir-theme") || "dark";
+    } catch (error) {}
+    applyTheme(storedTheme, false);
+    if (window.matchMedia) {
+      var systemThemeMedia = window.matchMedia("(prefers-color-scheme: light)");
+      var handleSystemThemeChange = function () {
+        if (document.documentElement.getAttribute("data-sksir-theme") === "system") applyTheme("system", false);
+      };
+      if (systemThemeMedia.addEventListener) systemThemeMedia.addEventListener("change", handleSystemThemeChange);
+      else if (systemThemeMedia.addListener) systemThemeMedia.addListener(handleSystemThemeChange);
+    }
     var engineDialog = document.getElementById("search-engine-editor-dialog");
     if (engineDialog) {
       engineDialog.addEventListener("close", function () {

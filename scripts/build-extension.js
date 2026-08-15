@@ -116,6 +116,10 @@ function transformAssetReferences(html) {
   result = result.replace(/<link rel="preconnect"[^>]*>\s*/g, "");
   result = result.replace(/https:\/\/yuanone-blog-picture\.oss-cn-beijing\.aliyuncs\.com\/sksir\/[^/]+\/icon\/apple-touch-icon\.png/g, "./apple-touch-icon.png");
   result = result.replace(/https:\/\/yuanone-blog-picture\.oss-cn-beijing\.aliyuncs\.com\/sksir\/[^/]+\/css\/style\.css(?:\?[^"']*)?/g, "./css/style.css");
+  result = result.replace(
+    /(<link id="app-styles"[^>]*>)/,
+    '$1\n    <link id="settings-styles" rel="stylesheet" type="text/css" href="./css/settings.css">'
+  );
 
   runtimeJsFiles.forEach((filename) => {
     const pattern = new RegExp(`${ossHost.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^/]+/js/${filename}(?:\\?[^\"']*)?`, "g");

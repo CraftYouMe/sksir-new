@@ -5,6 +5,16 @@
     <meta charset="UTF-8">
     <script>
         document.documentElement.classList.add("is-booting");
+        (function () {
+            var key = "sksir-theme";
+            var value = "dark";
+            try {
+                var stored = localStorage.getItem(key);
+                if (stored === "light" || stored === "dark" || stored === "system") value = stored;
+            } catch (error) {}
+            document.documentElement.setAttribute("data-sksir-theme", value);
+            document.documentElement.style.colorScheme = value === "system" ? "light dark" : value;
+        }());
     </script>
     <style id="boot-critical-styles">
         @keyframes bootLoaderSpin {
@@ -200,12 +210,12 @@
     />
     <meta content="远一,远一的导航,farone" name="keywords" />
     <title>导航酱 - 但行好事，莫问前程</title>
-    <link rel="icon" type="image/png" href="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/icon/apple-touch-icon.png">
-    <link rel="apple-touch-icon" href="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/icon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/icon/apple-touch-icon.png">
+    <link rel="apple-touch-icon" href="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/icon/apple-touch-icon.png">
     <link rel="preconnect" href="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com" crossorigin>
-    <link rel="preload" href="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/css/style.css?v=2026.08.15.1" as="style">
-    <link rel="preload" href="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/font/iconfont.woff2?v=2026.08.15.1" as="font" type="font/woff2" crossorigin="anonymous">
-    <link rel="preload" href="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/font/MiSans-UI.woff2?v=2026.08.15.1" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/css/style.css?v=2026.08.15.2" as="style">
+    <link rel="preload" href="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/font/iconfont.woff2?v=2026.08.15.2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/font/MiSans-UI.woff2?v=2026.08.15.2" as="font" type="font/woff2" crossorigin="anonymous">
     <meta name="theme-color" content="#333333">
     <script>
         (function () {
@@ -445,7 +455,7 @@
         }());
     </script>
     <!-- 引入样式 -->
-    <link id="app-styles" rel="stylesheet" type="text/css" href="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/css/style.css?v=2026.08.15.1">
+    <link id="app-styles" rel="stylesheet" type="text/css" href="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/css/style.css?v=2026.08.15.2">
     <style id="extension-search-transition-styles">
         /* Keep the extension's core search transition after the shared performance rules. */
         html[data-sksir-extension] .all-search {
@@ -490,15 +500,15 @@
             filter: blur(10px) !important;
         }
     </style>
-    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/js/jquery-3.6.0.min.js"></script>
-    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/js/main.js?v=2026.08.15.1"></script>
-    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/js/storage.js?v=2026.08.15.1"></script>
-    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/js/quick-launch-data.js?v=2026.08.15.1"></script>
-    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/js/search-engines.js?v=2026.08.15.1"></script>
-    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/js/set.js?v=2026.08.15.1"></script>
-    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/js/quick-launch.js?v=2026.08.15.1"></script>
-    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/js/search-ui.js?v=2026.08.15.1"></script>
-    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.1/js/bootstrap.js?v=2026.08.15.1"></script>
+    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/js/jquery-3.6.0.min.js"></script>
+    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/js/main.js?v=2026.08.15.2"></script>
+    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/js/storage.js?v=2026.08.15.2"></script>
+    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/js/quick-launch-data.js?v=2026.08.15.2"></script>
+    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/js/search-engines.js?v=2026.08.15.2"></script>
+    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/js/set.js?v=2026.08.15.2"></script>
+    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/js/quick-launch.js?v=2026.08.15.2"></script>
+    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/js/search-ui.js?v=2026.08.15.2"></script>
+    <script defer src="https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.15.2/js/bootstrap.js?v=2026.08.15.2"></script>
     <!-- Bookmark assets load after first screen; settings warm up; wallpaper/status stay on demand. -->
     <!-- IE Out -->
 </head>
@@ -654,7 +664,7 @@
                     </header>
                     <div class="settings-shell">
                     <nav class="tabs settings-sidebar" aria-label="设置分类">
-                        <div class="settings-primary" role="tablist" aria-label="一级分类">
+                        <div class="settings-primary" aria-label="一级分类">
                             <button type="button" class="settings-primary-item is-active" data-settings-group="search"><i class="iconfont icon-sousuo"></i><span>搜索</span></button>
                             <button type="button" class="settings-primary-item" data-settings-group="appearance"><i class="iconfont icon-wangluo"></i><span>外观</span></button>
                             <button type="button" class="settings-primary-item" data-settings-group="navigation"><i class="iconfont icon-home"></i><span>导航</span></button>
@@ -671,7 +681,7 @@
                                     <path d="M12 10.8v5.4"></path>
                                     <path d="M12 7.4h.01"></path>
                                 </svg>
-                                <span>关于</span>
+                                <span>关于与数据</span>
                             </button>
                         </div>
                         <div class="settings-surface-actions">
@@ -687,7 +697,6 @@
                         </div>
                     </nav>
                     <div class="contents productss">
-                        <div id="settings-page-tabs" class="settings-page-tabs" role="tablist" aria-label="具体设置页面"></div>
                         <!-- 搜索引擎设置 -->
                         <div class="mainConts selected settings-search-engine-panel" data-settings-panel="search">
                             <div class="settings-panel-head">
@@ -887,13 +896,24 @@
                         <div class="mainConts settings-simple-panel" data-settings-panel="theme">
                             <div class="settings-panel-head">
                                 <h3>主题</h3>
-                                <p>页面当前使用的视觉主题。</p>
+                                <p>选择页面的颜色模式，修改后立即生效并保存在当前设备。</p>
                             </div>
                             <div class="settings-section settings-option-list">
-                                <div class="settings-option-row">
-                                    <div><strong>深色毛玻璃</strong><p>保持当前高对比度文字、半透明面板和背景模糊效果。</p></div>
-                                    <span class="settings-status-value">当前主题</span>
+                                <div class="settings-theme-options" role="radiogroup" aria-label="主题模式">
+                                    <label class="settings-theme-choice">
+                                        <input type="radio" name="sksir-theme" value="system">
+                                        <span class="settings-theme-choice-copy"><strong>跟随系统</strong><small>根据操作系统自动切换</small></span>
+                                    </label>
+                                    <label class="settings-theme-choice">
+                                        <input type="radio" name="sksir-theme" value="light">
+                                        <span class="settings-theme-choice-copy"><strong>浅色</strong><small>明亮背景与浅色玻璃</small></span>
+                                    </label>
+                                    <label class="settings-theme-choice">
+                                        <input type="radio" name="sksir-theme" value="dark">
+                                        <span class="settings-theme-choice-copy"><strong>深色</strong><small>沉浸式深色毛玻璃</small></span>
+                                    </label>
                                 </div>
+                                <p id="settings-theme-description" class="settings-inline-note">当前使用深色主题。</p>
                             </div>
                         </div>
                         <div class="mainConts settings-quick-launch-panel" data-settings-panel="quick-launch">
@@ -1218,6 +1238,21 @@
             </section>
         </div>
 
+        <div id="settings-action-confirm-dialog" class="settings-confirm-dialog" hidden>
+            <div class="settings-confirm-backdrop" data-settings-action-close></div>
+            <section class="settings-confirm-sheet" role="dialog" aria-modal="true" tabindex="-1"
+                aria-labelledby="settings-action-confirm-title" aria-describedby="settings-action-confirm-description">
+                <button type="button" class="settings-confirm-close" data-settings-action-close aria-label="关闭">&times;</button>
+                <span id="settings-action-confirm-kicker" class="settings-confirm-kicker">本机数据</span>
+                <h2 id="settings-action-confirm-title">确认继续？</h2>
+                <p id="settings-action-confirm-description"></p>
+                <div class="settings-confirm-actions">
+                    <button type="button" class="secondary" data-settings-action-close>取消</button>
+                    <button type="button" id="settings-action-confirm-submit" class="danger">确认</button>
+                </div>
+            </section>
+        </div>
+
         <div id="bookmark-item-dialog" class="bookmark-item-dialog" hidden>
             <div class="bookmark-item-backdrop" data-bookmark-item-close></div>
             <section class="bookmark-item-sheet" role="dialog" aria-modal="true" tabindex="-1"
@@ -1282,7 +1317,7 @@
         <div class="foot">
             <div class="power" aria-label="站点信息">
                 <span class="daily-quote" id="daily-quote">天暗下来，你就是光</span>
-                <span id="app-version" class="app-version" data-version="2026.08.15.1">v2026.08.15.1</span>
+                <span id="app-version" class="app-version" data-version="2026.08.15.2">v2026.08.15.2</span>
                 <span class="footer-separator" aria-hidden="true" hidden>&middot;</span>
             </div>
         </div>

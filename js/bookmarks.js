@@ -612,6 +612,7 @@
     var pointerX = 0;
     var pointerY = 0;
     var moveFrame = 0;
+    var pressTimer = 0;
     var dragging = false;
     var ghost = null;
     var placeholder = null;

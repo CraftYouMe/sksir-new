@@ -522,10 +522,6 @@
     scrollbar-color: rgba(220, 233, 244, 0.28) transparent;
 }
 
-.set .settings-page-tabs {
-    display: none;
-}
-
 .set .productss .mainConts,
 .set .productss .mainConts.selected {
     width: 100%;
@@ -1245,8 +1241,7 @@
 }
 
 .settings-primary-item:focus-visible,
-.set .tabs .tab-items:focus-visible,
-.settings-page-tab:focus-visible {
+.set .tabs .tab-items:focus-visible {
     outline: 2px solid rgba(255, 255, 255, 0.78);
     outline-offset: 2px;
 }
@@ -1376,56 +1371,6 @@
     scrollbar-gutter: stable;
     scrollbar-color: rgba(220, 233, 244, 0.24) transparent;
     animation: none;
-}
-
-.settings-page-tabs {
-    display: flex;
-    width: 100%;
-    max-width: 900px;
-    min-height: 42px;
-    gap: 6px;
-    overflow-x: auto;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
-    scrollbar-width: none;
-}
-
-.settings-page-tabs::-webkit-scrollbar {
-    display: none;
-}
-
-.settings-page-tab {
-    position: relative;
-    min-width: max-content;
-    padding: 0 14px;
-    border: 0;
-    background: transparent;
-    color: rgba(232, 239, 247, 0.62);
-    font: inherit;
-    font-size: 0.84rem;
-    transition: color 0.18s ease;
-}
-
-.settings-page-tab:hover,
-.settings-page-tab.is-active {
-    color: #fff;
-}
-
-.settings-page-tab::after {
-    position: absolute;
-    right: 12px;
-    bottom: -1px;
-    left: 12px;
-    height: 3px;
-    border-radius: 3px 3px 0 0;
-    background: #9be7d7;
-    content: "";
-    transform: scaleX(0);
-    transform-origin: center;
-    transition: transform 0.2s ease;
-}
-
-.settings-page-tab.is-active::after {
-    transform: scaleX(1);
 }
 
 .settings-option-list {
@@ -2506,6 +2451,113 @@
     font-size: 0.68rem;
 }
 
+.set .se-engine-card {
+    padding-right: 46px;
+}
+
+.set .se-engine-card-menu {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    background: rgba(8, 12, 18, 0.22);
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.set .se-engine-card-menu:hover,
+.set .se-engine-card-menu:focus-visible {
+    border-color: rgba(155, 231, 215, 0.62);
+    background: rgba(155, 231, 215, 0.14);
+    color: #dffff8;
+    outline: 2px solid rgba(155, 231, 215, 0.42);
+    outline-offset: 2px;
+}
+
+.set .se-engine-card .se-default-badge,
+.set .se-engine-card .se-hidden-badge {
+    right: 42px;
+}
+
+.settings-theme-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.settings-theme-choice {
+    position: relative;
+    display: flex;
+    min-height: 70px;
+    padding: 12px 14px;
+    align-items: center;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-control);
+    background: rgba(255, 255, 255, 0.045);
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.settings-theme-choice:hover {
+    border-color: rgba(155, 231, 215, 0.42);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+.settings-theme-choice.is-selected {
+    border-color: rgba(155, 231, 215, 0.68);
+    background: rgba(155, 231, 215, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.settings-theme-choice input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.settings-theme-choice:focus-within {
+    outline: 2px solid rgba(155, 231, 215, 0.62);
+    outline-offset: 2px;
+}
+
+.settings-theme-choice-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.settings-theme-choice-copy strong {
+    color: var(--text-primary);
+    font-size: 0.86rem;
+}
+
+.settings-theme-choice-copy small {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    line-height: 1.4;
+}
+
+@media (max-width: 720px) {
+    .settings-theme-options {
+        grid-template-columns: 1fr;
+    }
+}
+
 .set .se-engine-add-card {
     flex-direction: column;
     justify-content: center;
@@ -3125,15 +3177,6 @@
     .set .productss {
         padding: 14px 12px calc(16px + env(safe-area-inset-bottom, 0px));
         overflow: hidden;
-    }
-
-    .settings-page-tabs {
-        min-height: 42px;
-    }
-
-    .settings-page-tab {
-        padding: 0 11px;
-        font-size: 0.78rem;
     }
 
     .changelog-panel-head {
@@ -4790,10 +4833,6 @@ html.ios-safari .changelog-card,
     scrollbar-color: rgba(220, 233, 244, 0.28) transparent;
 }
 
-.set .settings-page-tabs {
-    display: none;
-}
-
 .set .productss .mainConts,
 .set .productss .mainConts.selected {
     width: min(100%, 900px);
@@ -4940,5 +4979,324 @@ html[data-sksir-extension] .set .settings-option-row p {
         width: 100%;
         max-width: none;
         padding: 8px 0 20px;
+    }
+}
+
+/* Real light-theme surfaces for the settings center. */
+html[data-sksir-theme="light"] .set,
+html[data-sksir-theme="light"] .set .settings-sidebar,
+html[data-sksir-theme="light"] .set .settings-primary-item,
+html[data-sksir-theme="light"] .set .productss .mainConts,
+html[data-sksir-theme="light"] .set .settings-option-row,
+html[data-sksir-theme="light"] .set .se-engine-card,
+html[data-sksir-theme="light"] .set .set_blocks_content,
+html[data-sksir-theme="light"] .set .settings-theme-choice {
+    border-color: rgba(20, 35, 48, 0.14);
+    background-color: rgba(255, 255, 255, 0.62);
+    color: var(--text-primary);
+}
+
+html[data-sksir-theme="light"] .set .settings-sidebar {
+    background: linear-gradient(110deg, rgba(255, 255, 255, 0.78), transparent 46%), rgba(244, 249, 251, 0.88);
+    box-shadow: 0 14px 34px rgba(38, 56, 71, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+}
+
+html[data-sksir-theme="light"] .set .settings-primary-item,
+html[data-sksir-theme="light"] .set .settings-primary-item:hover {
+    color: rgba(20, 35, 48, 0.70);
+}
+
+html[data-sksir-theme="light"] .set .settings-primary-item.is-active {
+    color: #162936;
+    background: rgba(155, 231, 215, 0.22);
+    border-color: rgba(22, 124, 115, 0.28);
+}
+
+html[data-sksir-theme="light"] .set .settings-panel-head h3,
+html[data-sksir-theme="light"] .set .settings-option-row strong,
+html[data-sksir-theme="light"] .set .se-engine-card-details strong,
+html[data-sksir-theme="light"] .set .settings-theme-choice-copy strong {
+    color: #162936;
+}
+
+html[data-sksir-theme="light"] .set .settings-panel-head p,
+html[data-sksir-theme="light"] .set .settings-option-row p,
+html[data-sksir-theme="light"] .set .settings-inline-note,
+html[data-sksir-theme="light"] .set .se-engine-card-details span,
+html[data-sksir-theme="light"] .set .settings-theme-choice-copy small {
+    color: rgba(20, 35, 48, 0.62);
+}
+
+html[data-sksir-theme="light"] .set .se-engine-card:hover,
+html[data-sksir-theme="light"] .set .settings-theme-choice:hover {
+    border-color: rgba(22, 124, 115, 0.38);
+    background-color: rgba(255, 255, 255, 0.82);
+}
+
+html[data-sksir-theme="light"] .set .se-engine-card.is-default,
+html[data-sksir-theme="light"] .set .settings-theme-choice.is-selected {
+    border-color: rgba(22, 124, 115, 0.52);
+    background-color: rgba(155, 231, 215, 0.24);
+}
+
+html[data-sksir-theme="light"] .set .se-engine-card-menu {
+    border-color: rgba(20, 35, 48, 0.14);
+    background: rgba(234, 240, 244, 0.72);
+    color: rgba(20, 35, 48, 0.72);
+}
+
+html[data-sksir-theme="light"] .se-engine-context-menu {
+    border-color: rgba(20, 35, 48, 0.16);
+    background: rgba(248, 251, 253, 0.96);
+    box-shadow: 0 18px 46px rgba(38, 56, 71, 0.22);
+}
+
+html[data-sksir-theme="light"] .se-engine-context-menu button {
+    color: rgba(20, 35, 48, 0.84);
+}
+
+html[data-sksir-theme="light"] .se-engine-context-menu button:hover {
+    background: rgba(20, 35, 48, 0.08);
+}
+
+@media (prefers-color-scheme: light) {
+    html[data-sksir-theme="system"] .set,
+    html[data-sksir-theme="system"] .set .settings-sidebar,
+    html[data-sksir-theme="system"] .set .settings-primary-item,
+    html[data-sksir-theme="system"] .set .productss .mainConts,
+    html[data-sksir-theme="system"] .set .settings-option-row,
+    html[data-sksir-theme="system"] .set .se-engine-card,
+    html[data-sksir-theme="system"] .set .set_blocks_content,
+    html[data-sksir-theme="system"] .set .settings-theme-choice {
+        border-color: rgba(20, 35, 48, 0.14);
+        background-color: rgba(255, 255, 255, 0.62);
+        color: var(--text-primary);
+    }
+
+    html[data-sksir-theme="system"] .set .settings-sidebar {
+        background: linear-gradient(110deg, rgba(255, 255, 255, 0.78), transparent 46%), rgba(244, 249, 251, 0.88);
+        box-shadow: 0 14px 34px rgba(38, 56, 71, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+    }
+
+    html[data-sksir-theme="system"] .set .settings-primary-item,
+    html[data-sksir-theme="system"] .set .settings-primary-item:hover {
+        color: rgba(20, 35, 48, 0.70);
+    }
+
+    html[data-sksir-theme="system"] .set .settings-primary-item.is-active {
+        color: #162936;
+        background: rgba(155, 231, 215, 0.22);
+        border-color: rgba(22, 124, 115, 0.28);
+    }
+
+    html[data-sksir-theme="system"] .set .settings-panel-head h3,
+    html[data-sksir-theme="system"] .set .settings-option-row strong,
+    html[data-sksir-theme="system"] .set .se-engine-card-details strong,
+    html[data-sksir-theme="system"] .set .settings-theme-choice-copy strong {
+        color: #162936;
+    }
+
+    html[data-sksir-theme="system"] .set .settings-panel-head p,
+    html[data-sksir-theme="system"] .set .settings-option-row p,
+    html[data-sksir-theme="system"] .set .settings-inline-note,
+    html[data-sksir-theme="system"] .set .se-engine-card-details span,
+    html[data-sksir-theme="system"] .set .settings-theme-choice-copy small {
+        color: rgba(20, 35, 48, 0.62);
+    }
+
+    html[data-sksir-theme="system"] .set .se-engine-card:hover,
+    html[data-sksir-theme="system"] .set .settings-theme-choice:hover {
+        border-color: rgba(22, 124, 115, 0.38);
+        background-color: rgba(255, 255, 255, 0.82);
+    }
+
+    html[data-sksir-theme="system"] .set .se-engine-card.is-default,
+    html[data-sksir-theme="system"] .set .settings-theme-choice.is-selected {
+        border-color: rgba(22, 124, 115, 0.52);
+        background-color: rgba(155, 231, 215, 0.24);
+    }
+
+    html[data-sksir-theme="system"] .set .se-engine-card-menu {
+        border-color: rgba(20, 35, 48, 0.14);
+        background: rgba(234, 240, 244, 0.72);
+        color: rgba(20, 35, 48, 0.72);
+    }
+
+    html[data-sksir-theme="system"] .se-engine-context-menu {
+        border-color: rgba(20, 35, 48, 0.16);
+        background: rgba(248, 251, 253, 0.96);
+        box-shadow: 0 18px 46px rgba(38, 56, 71, 0.22);
+    }
+
+    html[data-sksir-theme="system"] .se-engine-context-menu button {
+        color: rgba(20, 35, 48, 0.84);
+    }
+
+    html[data-sksir-theme="system"] .se-engine-context-menu button:hover {
+        background: rgba(20, 35, 48, 0.08);
+    }
+}
+
+/* Light mode contrast pass: keep the glass treatment, but make text and edges
+   readable against both the pale page and translucent panels. */
+html[data-sksir-theme="light"] .set,
+html[data-sksir-theme="light"] .set .settings-sidebar,
+html[data-sksir-theme="light"] .set .settings-primary-item,
+html[data-sksir-theme="light"] .set .productss .mainConts,
+html[data-sksir-theme="light"] .set .set_blocks_content,
+html[data-sksir-theme="light"] .set .settings-option-row,
+html[data-sksir-theme="light"] .set .performance-option-row,
+html[data-sksir-theme="light"] .set .quick-launch-option-row,
+html[data-sksir-theme="light"] .set .settings-theme-choice,
+html[data-sksir-theme="light"] .set .se-engine-card,
+html[data-sksir-theme="light"] .set .settings-data-section,
+html[data-sksir-theme="light"] .set .settings-surface-actions {
+    border-color: rgba(19, 35, 46, 0.24);
+}
+
+html[data-sksir-theme="light"] .set .settings-panel-head h3,
+html[data-sksir-theme="light"] .set .settings-option-row strong,
+html[data-sksir-theme="light"] .set .performance-option-row strong,
+html[data-sksir-theme="light"] .set .quick-launch-option-row strong,
+html[data-sksir-theme="light"] .set .settings-theme-choice-copy strong,
+html[data-sksir-theme="light"] .set .se-engine-card-details strong,
+html[data-sksir-theme="light"] .set .settings-data-section h4,
+html[data-sksir-theme="light"] .set .settings-data-summary strong {
+    color: #13232e;
+}
+
+html[data-sksir-theme="light"] .set .settings-panel-head p,
+html[data-sksir-theme="light"] .set .settings-option-row p,
+html[data-sksir-theme="light"] .set .performance-option-row p,
+html[data-sksir-theme="light"] .set .quick-launch-option-row p,
+html[data-sksir-theme="light"] .set .settings-inline-note,
+html[data-sksir-theme="light"] .set .settings-theme-choice-copy small,
+html[data-sksir-theme="light"] .set .se-engine-card-details span,
+html[data-sksir-theme="light"] .set .settings-data-section p,
+html[data-sksir-theme="light"] .set .settings-data-summary span {
+    color: rgba(19, 35, 46, 0.72);
+}
+
+html[data-sksir-theme="light"] .set .settings-option-row,
+html[data-sksir-theme="light"] .set .performance-option-row,
+html[data-sksir-theme="light"] .set .quick-launch-option-row,
+html[data-sksir-theme="light"] .set .settings-theme-choice,
+html[data-sksir-theme="light"] .set .se-engine-card,
+html[data-sksir-theme="light"] .set .settings-data-section {
+    background-color: rgba(255, 255, 255, 0.80);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 22px rgba(38, 56, 71, 0.06);
+}
+
+html[data-sksir-theme="light"] .set .settings-primary-item.is-active,
+html[data-sksir-theme="light"] .set .settings-theme-choice.is-selected,
+html[data-sksir-theme="light"] .set .se-engine-card.is-default {
+    border-color: rgba(22, 124, 115, 0.72);
+    background-color: rgba(155, 231, 215, 0.30);
+    box-shadow: 0 0 0 2px rgba(22, 124, 115, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+html[data-sksir-theme="light"] .set .settings-primary-item,
+html[data-sksir-theme="light"] .set .settings-primary-item:hover {
+    color: rgba(19, 35, 46, 0.82);
+}
+
+html[data-sksir-theme="light"] .set input,
+html[data-sksir-theme="light"] .set select,
+html[data-sksir-theme="light"] .set textarea,
+html[data-sksir-theme="light"] .set button:not(.settings-primary-item) {
+    border-color: rgba(19, 35, 46, 0.24);
+    color: #13232e;
+}
+
+html[data-sksir-theme="light"] .set input,
+html[data-sksir-theme="light"] .set select,
+html[data-sksir-theme="light"] .set textarea {
+    background-color: rgba(255, 255, 255, 0.86);
+}
+
+html[data-sksir-theme="light"] .set .performance-slider-labels,
+html[data-sksir-theme="light"] .set .performance-slider-labels span {
+    color: rgba(19, 35, 46, 0.72);
+}
+
+@media (prefers-color-scheme: light) {
+    html[data-sksir-theme="system"] .set,
+    html[data-sksir-theme="system"] .set .settings-sidebar,
+    html[data-sksir-theme="system"] .set .settings-primary-item,
+    html[data-sksir-theme="system"] .set .productss .mainConts,
+    html[data-sksir-theme="system"] .set .set_blocks_content,
+    html[data-sksir-theme="system"] .set .settings-option-row,
+    html[data-sksir-theme="system"] .set .performance-option-row,
+    html[data-sksir-theme="system"] .set .quick-launch-option-row,
+    html[data-sksir-theme="system"] .set .settings-theme-choice,
+    html[data-sksir-theme="system"] .set .se-engine-card,
+    html[data-sksir-theme="system"] .set .settings-data-section,
+    html[data-sksir-theme="system"] .set .settings-surface-actions {
+        border-color: rgba(19, 35, 46, 0.24);
+    }
+
+    html[data-sksir-theme="system"] .set .settings-panel-head h3,
+    html[data-sksir-theme="system"] .set .settings-option-row strong,
+    html[data-sksir-theme="system"] .set .performance-option-row strong,
+    html[data-sksir-theme="system"] .set .quick-launch-option-row strong,
+    html[data-sksir-theme="system"] .set .settings-theme-choice-copy strong,
+    html[data-sksir-theme="system"] .set .se-engine-card-details strong,
+    html[data-sksir-theme="system"] .set .settings-data-section h4,
+    html[data-sksir-theme="system"] .set .settings-data-summary strong {
+        color: #13232e;
+    }
+
+    html[data-sksir-theme="system"] .set .settings-panel-head p,
+    html[data-sksir-theme="system"] .set .settings-option-row p,
+    html[data-sksir-theme="system"] .set .performance-option-row p,
+    html[data-sksir-theme="system"] .set .quick-launch-option-row p,
+    html[data-sksir-theme="system"] .set .settings-inline-note,
+    html[data-sksir-theme="system"] .set .settings-theme-choice-copy small,
+    html[data-sksir-theme="system"] .set .se-engine-card-details span,
+    html[data-sksir-theme="system"] .set .settings-data-section p,
+    html[data-sksir-theme="system"] .set .settings-data-summary span {
+        color: rgba(19, 35, 46, 0.72);
+    }
+
+    html[data-sksir-theme="system"] .set .settings-option-row,
+    html[data-sksir-theme="system"] .set .performance-option-row,
+    html[data-sksir-theme="system"] .set .quick-launch-option-row,
+    html[data-sksir-theme="system"] .set .settings-theme-choice,
+    html[data-sksir-theme="system"] .set .se-engine-card,
+    html[data-sksir-theme="system"] .set .settings-data-section {
+        background-color: rgba(255, 255, 255, 0.80);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 22px rgba(38, 56, 71, 0.06);
+    }
+
+    html[data-sksir-theme="system"] .set .settings-primary-item.is-active,
+    html[data-sksir-theme="system"] .set .settings-theme-choice.is-selected,
+    html[data-sksir-theme="system"] .set .se-engine-card.is-default {
+        border-color: rgba(22, 124, 115, 0.72);
+        background-color: rgba(155, 231, 215, 0.30);
+        box-shadow: 0 0 0 2px rgba(22, 124, 115, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    }
+
+    html[data-sksir-theme="system"] .set .settings-primary-item,
+    html[data-sksir-theme="system"] .set .settings-primary-item:hover {
+        color: rgba(19, 35, 46, 0.82);
+    }
+
+    html[data-sksir-theme="system"] .set input,
+    html[data-sksir-theme="system"] .set select,
+    html[data-sksir-theme="system"] .set textarea,
+    html[data-sksir-theme="system"] .set button:not(.settings-primary-item) {
+        border-color: rgba(19, 35, 46, 0.24);
+        color: #13232e;
+    }
+
+    html[data-sksir-theme="system"] .set input,
+    html[data-sksir-theme="system"] .set select,
+    html[data-sksir-theme="system"] .set textarea {
+        background-color: rgba(255, 255, 255, 0.86);
+    }
+
+    html[data-sksir-theme="system"] .set .performance-slider-labels,
+    html[data-sksir-theme="system"] .set .performance-slider-labels span {
+        color: rgba(19, 35, 46, 0.72);
     }
 }

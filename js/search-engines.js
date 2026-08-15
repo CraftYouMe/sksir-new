@@ -228,6 +228,21 @@
       }
       details.append(name, domain);
       row.append(icon, details);
+      var menuButton = document.createElement("button");
+      menuButton.type = "button";
+      menuButton.className = "se-engine-card-menu";
+      menuButton.setAttribute("aria-label", "管理" + engines[key].title);
+      menuButton.title = "管理" + engines[key].title;
+      menuButton.innerHTML = "<span aria-hidden=\"true\">⋯</span>";
+      menuButton.addEventListener("pointerdown", function (event) {
+        event.stopPropagation();
+      });
+      menuButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        showEngineContextMenu(key, menuButton);
+      });
+      row.appendChild(menuButton);
       if (bindEngineDrag) bindEngineDrag(row);
       fragment.appendChild(row);
     });
@@ -251,6 +266,20 @@
     return menu;
   }
 
+  function showEngineContextMenu(key, anchor, point) {
+    var menu = contextMenu();
+    menu.innerHTML =
+      '<button type="button" class="edit_se" value="' + key + '">编辑</button>' +
+      '<button type="button" class="toggle_se_hidden" value="' + key + '">' + (isHidden(key) ? "取消隐藏" : "隐藏") + '</button>' +
+      '<button type="button" class="delete_se danger" value="' + key + '">删除</button>';
+    var rect = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
+    var x = point ? point.x : (rect ? rect.right - 160 : 8);
+    var y = point ? point.y : (rect ? rect.bottom + 6 : 8);
+    menu.style.left = Math.max(8, Math.min(x, window.innerWidth - 168)) + "px";
+    menu.style.top = Math.max(8, Math.min(y, window.innerHeight - 180)) + "px";
+    menu.hidden = false;
+  }
+
   var bindEngineDrag;
 
   if (document.addEventListener) {
@@ -259,20 +288,19 @@
     if (!card) return;
     event.preventDefault();
     var key = card.getAttribute("data-engine-key");
-    var menu = contextMenu();
-    menu.innerHTML =
-      '<button type="button" class="edit_se" value="' + key + '">编辑</button>' +
-      '<button type="button" class="toggle_se_hidden" value="' + key + '">' + (isHidden(key) ? "取消隐藏" : "隐藏") + '</button>' +
-      '<button type="button" class="delete_se danger" value="' + key + '">删除</button>';
-    menu.style.left = Math.min(event.clientX, window.innerWidth - 170) + "px";
-    menu.style.top = Math.min(event.clientY, window.innerHeight - 180) + "px";
-    menu.hidden = false;
+    showEngineContextMenu(key, null, { x: event.clientX, y: event.clientY });
   });
 
   var suppressCardClick = false;
   document.addEventListener("click", function (event) {
     var hideButton = event.target.closest(".toggle_se_hidden");
     if (hideButton) toggleHidden(hideButton.value);
+    var menu = document.getElementById("se-engine-context-menu");
+    if (menu) menu.hidden = true;
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
     var menu = document.getElementById("se-engine-context-menu");
     if (menu) menu.hidden = true;
   });
