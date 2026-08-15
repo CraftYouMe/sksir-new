@@ -1,7 +1,28 @@
 window.SKSIR_CHANGELOG = {
-  "generatedAt": "2026-08-15T11:07:29.046Z",
+  "generatedAt": "2026-08-15T11:13:30.111Z",
   "source": "git",
   "entries": [
+    {
+      "hash": "本次更新",
+      "date": "2026-08-15",
+      "summary": "改善快捷入口窄屏布局与设置分栏触控区域",
+      "details": [
+        "窄屏快捷入口自动换行，移动端设置分栏点击区域提升至 42px，减少横向溢出并改善触控命中"
+      ],
+      "tags": [
+        "improve",
+        "optimize"
+      ]
+    },
+    {
+      "hash": "f568921",
+      "date": "2026-08-15",
+      "summary": "同步首页界面精修审计记录",
+      "details": [],
+      "tags": [
+        "improve"
+      ]
+    },
     {
       "hash": "d233238",
       "date": "2026-08-15",

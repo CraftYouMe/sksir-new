@@ -63,15 +63,15 @@
 @font-face {
     font-family: "iconfont";
     src:
-        url("../font/iconfont.woff2?v=2026.08.03.15") format("woff2"),
-        url("../font/iconfont.woff?v=2026.08.03.15") format("woff"),
-        url("../font/iconfont.ttf?v=2026.08.03.15") format("truetype");
+        url("../font/iconfont.woff2?v=2026.08.15.1") format("woff2"),
+        url("../font/iconfont.woff?v=2026.08.15.1") format("woff"),
+        url("../font/iconfont.ttf?v=2026.08.15.1") format("truetype");
     font-display: swap;
 }
 
 @font-face {
     font-family: "MiSans UI";
-    src: url("../font/MiSans-UI.woff2?v=2026.08.03.15") format("woff2");
+    src: url("../font/MiSans-UI.woff2?v=2026.08.15.1") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -448,7 +448,11 @@ html.perf-lite.is-booting::after {
     justify-content: center;
     gap: calc(var(--space-unit) + 2px);
     min-height: 36px;
-    padding-top: 12px;
+    max-width: 100%;
+    padding: 12px 8px 0;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    row-gap: 8px;
     transition: opacity var(--motion-fast) ease, transform var(--motion-normal) var(--motion-ease);
 }
 
