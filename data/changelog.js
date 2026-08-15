@@ -1,9 +1,9 @@
 window.SKSIR_CHANGELOG = {
-  "generatedAt": "2026-08-15T11:06:27.105Z",
+  "generatedAt": "2026-08-15T11:07:29.046Z",
   "source": "git",
   "entries": [
     {
-      "hash": "本次更新",
+      "hash": "d233238",
       "date": "2026-08-15",
       "summary": "精修首页玻璃界面",
       "details": [
