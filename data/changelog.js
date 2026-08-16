@@ -1,9 +1,21 @@
 window.SKSIR_CHANGELOG = {
-  "generatedAt": "2026-08-15T12:26:17.646Z",
+  "generatedAt": "2026-08-16T11:52:12.150Z",
   "source": "git",
   "entries": [
     {
       "hash": "本次更新",
+      "date": "2026-08-16",
+      "summary": "改善浅色模式设置界面并修复设置工具栏定位",
+      "details": [
+        "统一浅色玻璃层级、搜索引擎卡片、主题控件与设置工具栏位置，主题切换时不再跳动，移动端分类栏也不会被操作按钮遮挡"
+      ],
+      "tags": [
+        "fix",
+        "optimize"
+      ]
+    },
+    {
+      "hash": "629ea4a",
       "date": "2026-08-15",
       "summary": "精修浅色主题对比度并修复窄屏收藏工具栏溢出",
       "details": [
