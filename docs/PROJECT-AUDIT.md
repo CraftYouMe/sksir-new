@@ -15,6 +15,7 @@
 - 本轮完成安全、性能与代码质量三路静态审计，发现 3 个高危问题（搜索引擎右键菜单存储型 XSS、脚本跨域加载无 SRI/CSP、“奖励”分组口令硬编码且数据随包下发）、若干中危 SSRF/接口与隐私问题，以及首屏性能与 CSS 债务问题；清单见第 8 节。
 - 2026-12-28 已修复并随 `2026.12.28.1` 发布：H1（搜索引擎 key 白名单 + 右键菜单去 `innerHTML`）、M3（接口检测仅放行 80/443 端口）、M5 部分（HSTS 与 `X-Frame-Options` 响应头，完整 CSP 待后续）、M6（Cookie 统一 `SameSite=Lax`，HTTPS 下 `Secure`）。其余项仍待办。
 - 2026-12-28 完成首屏性能批处理并随 `2026.12.28.2` 发布：默认壁纸在 HTML 解析阶段注入响应式 `preload`（冷启动首访 LCP 收益最大）；搜索建议脚本移出首屏 defer 链、揭示后动态加载；设置资源预热与版本更新检查推迟到 load 后空闲。jQuery 移出首屏链、关键 CSS 内联、iOS 双壁纸解码因风险或约定未纳入本轮。
+- 2026-12-28 完成 P1 图标与收藏调度批处理并随 `2026.12.28.3` 发布：`nav-render.js` 内置内存级图标状态表（ready/failed），跨组重复 URL 即时赋值、失效 favicon 直接回退占位且不再重复报错；桌面端收藏数据加载从 load 后空闲 1600ms 提前到 400ms，首屏资源竞争不变。MiSans FOUT、jQuery 首屏依赖、iOS 壁纸双解码经评估维持现状（理由见第 8 节）。
 - 文档滞后已在本轮修正：旧版记录的 `2026.08.15.1`、286 条更新日志和 `d233238` 基准均已更新。
 
 浏览器扩展是独立的 Manifest V3 交付物：源码在 `extension/`，构建产物默认在项目同级的 `sksir-new-extension/`，不混入网站部署目录。
@@ -41,7 +42,7 @@
 - 收藏运行时数据 `data/sites.js`、收藏渲染器、状态检测样式/脚本、远程图标和更新日志不加入首页首屏资源链，按需或分批加载。
 - `bootstrap.js` 负责首屏揭示，以及首屏完成后的低优先级任务调度（搜索建议面板加载、设置资源预热、收藏数据加载、更新检查等）。
 - 首屏揭示仍挂在 `DOMContentLoaded`，被 8 个 defer 脚本整体门控；jQuery（89KB）因 `main.js` 顶层依赖保留在链首。壁纸由 `js/set.js` 的 `startBgImgInit()` 经 JS 启动，但 HTML 早期内联脚本会按当前版本号为默认内置壁纸注入响应式 `preload`，冷启动时壁纸下载与脚本链并行。
-- 远程图标缓存层缺失：`js/nav-render.js`、`js/quick-launch.js`、`js/set.js` 都判断 `window.SksirIconCache`，但网站运行时从未定义该对象（仅 `extension/icon-cache.js` 有实现），实际全部退化为直接设置 `img.src`，分批加载逻辑不生效。
+- 远程图标加载：`js/nav-render.js` 内置内存级图标状态表（`ready`/`failed`），重复 URL 即时赋值、失效 URL 直接回退本地占位；`js/quick-launch.js` 与 `js/set.js` 的两处 `window.SksirIconCache` 判断保留但运行时未定义，按设计退化为直连（快捷入口与自定义列表图标数量小）。移动端收藏图标按 4 张/45ms 分批，桌面端整批，分批逻辑本身有效。
 
 ### JavaScript 职责
 
@@ -106,6 +107,7 @@ jQuery 仍保留在生产依赖中，当前采用渐进迁移，不为删除依�
 | 2026-12-28 | 完成安全、性能、代码质量三路静态审计，发现 3 个高危、多个中危问题与首屏性能瓶颈；修正本文档版本与更新日志条数滞后。纯文档审计，不部署、不递增版本。 |
 | 2026-12-28 | 修复 H1（搜索引擎 key 白名单与右键菜单 `innerHTML` 注入）、M3（`/api/check` 仅放行 80/443 端口）、M5 部分（vercel.json 增加 HSTS 与 `X-Frame-Options`）、M6（Cookie 统一 `SameSite=Lax`，HTTPS 下 `Secure`）；版本递增至 `2026.12.28.1`。 |
 | 2026-12-28 | 首屏性能批处理：默认壁纸早期内联 preload、搜索建议脚本移出首屏链改为揭示后动态加载、设置预热与更新检查推迟到 load 后空闲；`validate-sites.js` 改为忽略换行符差异（Windows autocrlf 检出新阻塞）；版本递增至 `2026.12.28.2`。 |
+| 2026-12-28 | P1 批处理：`nav-render.js` 内存级图标状态表（去重 + 失败记忆），桌面端收藏数据加载提前到 load 后 400ms；版本递增至 `2026.12.28.3`。 |
 
 历史阶段说明、重复的发布说明和旧的重构实施手册已删除；用户可见的更新历史仍由 `data/changelog.js` 生成并在设置中心展示。
 
@@ -175,11 +177,11 @@ jQuery 仍保留在生产依赖中，当前采用渐进迁移，不为删除依�
 - P0-2 已修复（`2026.12.28.2`）：HTML 早期内联脚本按当前版本号为默认内置壁纸注入响应式 `preload`（desktop/mobile 双变体，媒体查询与 `js/set.js` 的 720px 断点一致），冷启动壁纸下载与脚本链并行；必应每日（type 2）与自定义（type 5）壁纸地址未知，按设计不预热。
 - P0-3 已修复（`2026.12.28.2`）：设置资源预热从 `setTimeout 0` 移到 `bootstrap.js` 的 `runAfterLoadIdle`，不再与首屏壁纸、字体、脚本竞争带宽。
 - P0-4 `style.css` 全量阻塞渲染（174KB / 838 个规则块），内联关键 CSS 因高视觉回归风险未纳入本轮。
-- P1 远程图标未延迟未分批（`SksirIconCache` 缺失，见第 3 节）；快捷入口前 5 个图标 `eager` + `fetchpriority=high`。
+- P1 远程图标已修复（`2026.12.28.3`）：`nav-render.js` 内存级图标状态表，跨组重复 URL（11 个）即时赋值、失效 favicon 直接回退占位不再重复报错；移动端 4 张/45ms 分批原本即生效。快捷入口前 5 个图标 `eager` + `fetchpriority=high` 属首屏内容，维持设计。
 - P1 更新检查时机已调整（`2026.12.28.2`）：从首屏后 650ms 移到 load 后空闲；版本更高时 `location.replace` 整页重载的语义保留（属既定更新策略，非本轮范围）。
-- P1 MiSans-UI 98KB preload + `font-display: swap`，首访必然 FOUT；子集仅约 600 字符，动态文本可能混排。
-- P1 jQuery 89KB 占首屏 JS 约 42%，且 `js/main.js:129-162` 时钟与 `index.html:534-552` 内联时钟功能重复。
-- P1 iOS 壁纸被同时用作 `<img>` 与 `background-image`（`css/style.css:4329,4356,4370`；`js/set.js:610-666`），双份解码合成。
+- P1 MiSans-UI 98KB preload + `font-display: swap`，首访必然 FOUT；子集仅约 600 字符，动态文本可能混排。评估结论：维持现状——`swap`+preload 是首屏文字少时的正确组合，改 `optional` 会在慢网下整页永久回退系统字体；扩大子集与 98KB 体积直接冲突。
+- P1 jQuery 89KB 占首屏 JS 约 42%。评估结论：维持现状——`main.js` 顶层 `$(...)` 依赖使其无法移出首屏链，AGENTS.md 明确禁止为删除依赖做高风险集中重写，只能渐进迁移。注意 `js/main.js:129-162` 的时钟并非与内联时钟重复：内联脚本只负责首帧初始值，main.js 的递归 `setTimeout` 才是走时来源。
+- P1 iOS 壁纸被同时用作 `<img>` 与 `background-image`（`css/style.css:4329,4356,4370`；`js/set.js:610-666`），双份解码合成。评估结论：维持现状——紧邻 AGENTS.md 壁纸/iOS 稳定边界（object-fit、背景缩放、fixed 定位、安全区），收益需真机测量，风险不对等。
 - P2 CSS 债务：`style.css` 113 组重复选择器、74 处 `!important`；`settings.css` 126 组重复选择器。
 - 需实机/线上确认：OSS 是否返回 gzip/br；真实 FCP/LCP 与长任务；iPhone Safari 键盘收起后 `--app-height` 抖动；backdrop-filter 在 iOS 滚动/键盘期的帧率（iOS 被排除在自动降级之外，`index.html:243-263`）。
 

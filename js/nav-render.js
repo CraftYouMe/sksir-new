@@ -41,12 +41,37 @@
   var iconFallback = data.iconFallback || window.sksirIconFallback || "./img/icon/fangdiu.png";
   var deferredHydrationScheduled = false;
 
+  var iconLoadState = new Map();
+
   function setIconSource(image, source) {
-    if (window.SksirIconCache && typeof window.SksirIconCache.load === "function") {
-      window.SksirIconCache.load(image, source);
+    if (!source || typeof source !== "string") {
+      image.src = source;
+      return;
+    }
+    var state = iconLoadState.get(source);
+    if (state === "ready") {
+      image.src = source;
+      return;
+    }
+    if (state === "failed") {
+      image.src = iconFallback;
       return;
     }
     image.src = source;
+    if (/^https?:\/\//i.test(source)) {
+      var markIconReady = function () {
+        iconLoadState.set(source, "ready");
+        image.removeEventListener("load", markIconReady);
+        image.removeEventListener("error", markIconFailed);
+      };
+      var markIconFailed = function () {
+        iconLoadState.set(source, "failed");
+        image.removeEventListener("load", markIconReady);
+        image.removeEventListener("error", markIconFailed);
+      };
+      image.addEventListener("load", markIconReady);
+      image.addEventListener("error", markIconFailed);
+    }
   }
 
   function appendText(parent, text) {

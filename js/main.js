@@ -164,7 +164,7 @@ var navSitesLoadPromise = null;
 var navStatusLoadPromise = null;
 var settingsLoadPromise = null;
 var wallpaperSettingsLoadPromise = null;
-var sksirAssetBase = window.sksirAssetBase || "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.2/";
+var sksirAssetBase = window.sksirAssetBase || "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.3/";
 
 function getVersionedAssetUrl(src) {
     if (!src || !/^(?:\.\/|\/(?!\/))/.test(src)) return src;
@@ -347,11 +347,13 @@ function scheduleNavSitesLoad() {
         return;
     }
 
+    // Desktop: load after window load so the navigation data never competes with
+    // first-screen resources, but without the old 1600ms idle delay.
     runAfterLoadIdle(function () {
         ensureNavSitesLoaded().catch(function (error) {
             console.warn("Navigation resources failed to load", error);
         });
-    }, 1600);
+    }, 400);
 }
 
 function isMobileNavPriorityViewport() {
