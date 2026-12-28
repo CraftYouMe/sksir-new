@@ -472,20 +472,20 @@ function scheduleKeywordReminder(delay) {
  */
 var bg_img_preinstall = {
     "type": "1",
-    "path": window.sksirDefaultWallpaper || "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.3/icon/background1.webp",
+    "path": window.sksirDefaultWallpaper || "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/background1.webp",
 };
 var bgImgStorageKey = "sksir-bg-img";
 
 var bg_img_pictures = window.sksirWallpaperPictures || [
-    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.3/icon/background1.webp',
-    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.3/icon/background-image2.webp',
-    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.3/icon/background-image3.webp',
-    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.3/icon/background-image4.webp',
-    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.3/icon/background-image5.webp',
-    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.3/icon/background-image6.webp'
+    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/background1.webp',
+    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/background-image2.webp',
+    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/background-image3.webp',
+    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/background-image4.webp',
+    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/background-image5.webp',
+    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/background-image6.webp'
 ];
 
-var bgImgResponsiveBase = window.sksirWallpaperAssetBase || "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.3/wallpaper/responsive/";
+var bgImgResponsiveBase = window.sksirWallpaperAssetBase || "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/wallpaper/responsive/";
 var bgImgMobileMedia = window.matchMedia
     ? window.matchMedia("(max-width: 720px)")
     : null;
@@ -1178,11 +1178,15 @@ function hideSe() {
 
 $(document).ready(function () {
 
-    // 搜索框数据加载
-    searchData();
+    // 搜索框数据加载；搜索引擎脚本在首屏后动态加载，完成前由 bootstrap 重新调用
+    if (typeof window.getSeList === "function") {
+        searchData();
+    }
 
     // 搜索引擎列表加载
-    seList();
+    if (typeof window.seList === "function") {
+        seList();
+    }
 
     // 性能模式加载
     setPerformanceInit();

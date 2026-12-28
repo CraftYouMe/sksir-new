@@ -354,15 +354,15 @@ html[data-sksir-theme="light"] .quick-launch-context-menu button {
 @font-face {
     font-family: "iconfont";
     src:
-        url("../font/iconfont.woff2?v=2026.12.28.3") format("woff2"),
-        url("../font/iconfont.woff?v=2026.12.28.3") format("woff"),
-        url("../font/iconfont.ttf?v=2026.12.28.3") format("truetype");
+        url("../font/iconfont.woff2?v=2026.12.28.4") format("woff2"),
+        url("../font/iconfont.woff?v=2026.12.28.4") format("woff"),
+        url("../font/iconfont.ttf?v=2026.12.28.4") format("truetype");
     font-display: swap;
 }
 
 @font-face {
     font-family: "MiSans UI";
-    src: url("../font/MiSans-UI.woff2?v=2026.12.28.3") format("woff2");
+    src: url("../font/MiSans-UI.woff2?v=2026.12.28.4") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;

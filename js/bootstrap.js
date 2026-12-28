@@ -78,6 +78,18 @@
         }, 0);
     }
 
+    function scheduleSearchEnginesLoad() {
+        runAfterFirstPaint(function () {
+            if (typeof window.loadDeferredScript !== "function") return;
+            window.loadDeferredScript("nav-search-engines", "./js/search-engines.js").then(function () {
+                if (typeof window.searchData === "function") window.searchData();
+                if (typeof window.seList === "function") window.seList();
+            }).catch(function (error) {
+                console.warn("Search engines failed to load", error);
+            });
+        }, 120);
+    }
+
     function scheduleSearchUiLoad() {
         runAfterFirstPaint(function () {
             if (typeof window.loadDeferredScript !== "function") return;
@@ -101,6 +113,7 @@
             ? window.prepareQuickLaunchForBoot()
             : Promise.resolve();
         markFirstScreenVisible(quickLaunchReady);
+        scheduleSearchEnginesLoad();
         scheduleSearchUiLoad();
         scheduleSettingsWarmup();
         scheduleNavSitesLoad();

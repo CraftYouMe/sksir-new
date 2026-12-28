@@ -77,7 +77,6 @@ const requiredScripts = [
   "./js/main.js",
   "./js/storage.js",
   "./js/quick-launch-data.js",
-  "./js/search-engines.js",
   "./js/set.js",
   "./js/quick-launch.js",
   "./js/bootstrap.js"
