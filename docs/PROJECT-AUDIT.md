@@ -14,6 +14,7 @@
 - `data/app-version.json`、`index.html` 页脚版本与 OSS 资源路径统一为 `2026.08.16.1`。
 - 本轮完成安全、性能与代码质量三路静态审计，发现 3 个高危问题（搜索引擎右键菜单存储型 XSS、脚本跨域加载无 SRI/CSP、“奖励”分组口令硬编码且数据随包下发）、若干中危 SSRF/接口与隐私问题，以及首屏性能与 CSS 债务问题；清单见第 8 节。
 - 2026-12-28 已修复并随 `2026.12.28.1` 发布：H1（搜索引擎 key 白名单 + 右键菜单去 `innerHTML`）、M3（接口检测仅放行 80/443 端口）、M5 部分（HSTS 与 `X-Frame-Options` 响应头，完整 CSP 待后续）、M6（Cookie 统一 `SameSite=Lax`，HTTPS 下 `Secure`）。其余项仍待办。
+- 2026-12-28 完成首屏性能批处理并随 `2026.12.28.2` 发布：默认壁纸在 HTML 解析阶段注入响应式 `preload`（冷启动首访 LCP 收益最大）；搜索建议脚本移出首屏 defer 链、揭示后动态加载；设置资源预热与版本更新检查推迟到 load 后空闲。jQuery 移出首屏链、关键 CSS 内联、iOS 双壁纸解码因风险或约定未纳入本轮。
 - 文档滞后已在本轮修正：旧版记录的 `2026.08.15.1`、286 条更新日志和 `d233238` 基准均已更新。
 
 浏览器扩展是独立的 Manifest V3 交付物：源码在 `extension/`，构建产物默认在项目同级的 `sksir-new-extension/`，不混入网站部署目录。
@@ -36,17 +37,17 @@
 
 - `index.html` 负责页面骨架、早期性能模式、iOS 高度变量、壁纸占位和版本显示。
 - 主样式、图标字体和 MiSans UI 子集从当前版本 OSS 路径加载。
-- 当前入口包含 9 个外部 `defer` JavaScript 模块：jQuery、主流程、存储、快捷入口数据、搜索引擎、设置/搜索基础逻辑、快捷入口交互、搜索 UI 和启动调度。
+- 当前入口包含 8 个外部 `defer` JavaScript 模块：jQuery、主流程、存储、快捷入口数据、搜索引擎、设置/搜索基础逻辑、快捷入口交互和启动调度。搜索建议面板（`js/search-ui.js`）移出首屏链，由 `bootstrap.js` 在首屏揭示后动态加载；扩展构建按显式清单复制 JS 文件，不受 index.html 标签变化影响。
 - 收藏运行时数据 `data/sites.js`、收藏渲染器、状态检测样式/脚本、远程图标和更新日志不加入首页首屏资源链，按需或分批加载。
-- `bootstrap.js` 负责首屏揭示，以及首屏完成后的低优先级任务调度。
-- 首屏揭示挂在 `DOMContentLoaded`，因此被 9 个 defer 脚本整体门控；jQuery（89KB）位于链首。壁纸由 `js/set.js` 的 `startBgImgInit()` 经 JS 启动，HTML 层无 `src`/`preload`。
+- `bootstrap.js` 负责首屏揭示，以及首屏完成后的低优先级任务调度（搜索建议面板加载、设置资源预热、收藏数据加载、更新检查等）。
+- 首屏揭示仍挂在 `DOMContentLoaded`，被 8 个 defer 脚本整体门控；jQuery（89KB）因 `main.js` 顶层依赖保留在链首。壁纸由 `js/set.js` 的 `startBgImgInit()` 经 JS 启动，但 HTML 早期内联脚本会按当前版本号为默认内置壁纸注入响应式 `preload`，冷启动时壁纸下载与脚本链并行。
 - 远程图标缓存层缺失：`js/nav-render.js`、`js/quick-launch.js`、`js/set.js` 都判断 `window.SksirIconCache`，但网站运行时从未定义该对象（仅 `extension/icon-cache.js` 有实现），实际全部退化为直接设置 `img.src`，分批加载逻辑不生效。
 
 ### JavaScript 职责
 
 | 区域 | 入口文件 | 责任 |
 | --- | --- | --- |
-| 启动与首页 | `js/main.js`, `js/bootstrap.js` | 时间、首页布局、提示、更新检查和启动调度 |
+| 启动与首页 | `js/main.js`, `js/bootstrap.js` | 时间、首页布局、提示、更新检查、搜索建议面板与设置资源调度 |
 | 存储与配置 | `js/storage.js`, `js/set.js` | Cookie/localStorage、搜索、壁纸、设置入口 |
 | 搜索 | `js/search-engines.js`, `js/search-ui.js` | 搜索引擎配置、建议、本地收藏匹配和面板交互 |
 | 快捷入口 | `js/quick-launch-data.js`, `js/quick-launch.js` | 数据清洗、排序、数量设置、自定义入口和拖动 |
@@ -104,6 +105,7 @@ jQuery 仍保留在生产依赖中，当前采用渐进迁移，不为删除依�
 | 2026-08-16 | 发布 `2026.08.16.1`（浅色设置工具栏对齐等），基准提交 `ae93e10`。 |
 | 2026-12-28 | 完成安全、性能、代码质量三路静态审计，发现 3 个高危、多个中危问题与首屏性能瓶颈；修正本文档版本与更新日志条数滞后。纯文档审计，不部署、不递增版本。 |
 | 2026-12-28 | 修复 H1（搜索引擎 key 白名单与右键菜单 `innerHTML` 注入）、M3（`/api/check` 仅放行 80/443 端口）、M5 部分（vercel.json 增加 HSTS 与 `X-Frame-Options`）、M6（Cookie 统一 `SameSite=Lax`，HTTPS 下 `Secure`）；版本递增至 `2026.12.28.1`。 |
+| 2026-12-28 | 首屏性能批处理：默认壁纸早期内联 preload、搜索建议脚本移出首屏链改为揭示后动态加载、设置预热与更新检查推迟到 load 后空闲；`validate-sites.js` 改为忽略换行符差异（Windows autocrlf 检出新阻塞）；版本递增至 `2026.12.28.2`。 |
 
 历史阶段说明、重复的发布说明和旧的重构实施手册已删除；用户可见的更新历史仍由 `data/changelog.js` 生成并在设置中心展示。
 
@@ -169,12 +171,12 @@ jQuery 仍保留在生产依赖中，当前采用渐进迁移，不为删除依�
 
 ### 性能（首屏目标约 0.5s）
 
-- P0-1 首屏揭示挂在 `DOMContentLoaded`，被 9 个 defer 脚本（合计 264KB，gzip≈74KB）整体门控，再加 160ms 最短遮罩与 280ms 淡出（`index.html:503-511`；`js/bootstrap.js:32-67,100-104`）。
-- P0-2 壁纸由 JS 启动，`<img id="bg">` 无 `src`、无 `preload`（`index.html:519`；`js/set.js:646-693,741`），LCP 风险最高。
-- P0-3 `settings.css`（138KB）与 `settings.js` 在 `setTimeout 0` 预热，时机等同首屏（`js/main.js:238-260,368-373`）。
-- P0-4 `style.css` 全量阻塞渲染（174KB / 838 个规则块），内联 boot CSS 无法提前 FCP。
+- P0-1 首屏揭示挂在 `DOMContentLoaded`，被 defer 脚本整体门控；`2026.12.28.2` 起链上减为 8 个脚本（搜索建议面板移出），jQuery（89KB）因 `main.js` 顶层依赖保留在链首，遮罩 160ms 与淡出 280ms 未动（动画规范）。
+- P0-2 已修复（`2026.12.28.2`）：HTML 早期内联脚本按当前版本号为默认内置壁纸注入响应式 `preload`（desktop/mobile 双变体，媒体查询与 `js/set.js` 的 720px 断点一致），冷启动壁纸下载与脚本链并行；必应每日（type 2）与自定义（type 5）壁纸地址未知，按设计不预热。
+- P0-3 已修复（`2026.12.28.2`）：设置资源预热从 `setTimeout 0` 移到 `bootstrap.js` 的 `runAfterLoadIdle`，不再与首屏壁纸、字体、脚本竞争带宽。
+- P0-4 `style.css` 全量阻塞渲染（174KB / 838 个规则块），内联关键 CSS 因高视觉回归风险未纳入本轮。
 - P1 远程图标未延迟未分批（`SksirIconCache` 缺失，见第 3 节）；快捷入口前 5 个图标 `eager` + `fetchpriority=high`。
-- P1 更新检查在首屏后 650ms 触发，版本更高即 `location.replace` 整页重载（`js/main.js:499-542,583-613`）。
+- P1 更新检查时机已调整（`2026.12.28.2`）：从首屏后 650ms 移到 load 后空闲；版本更高时 `location.replace` 整页重载的语义保留（属既定更新策略，非本轮范围）。
 - P1 MiSans-UI 98KB preload + `font-display: swap`，首访必然 FOUT；子集仅约 600 字符，动态文本可能混排。
 - P1 jQuery 89KB 占首屏 JS 约 42%，且 `js/main.js:129-162` 时钟与 `index.html:534-552` 内联时钟功能重复。
 - P1 iOS 壁纸被同时用作 `<img>` 与 `background-image`（`css/style.css:4329,4356,4370`；`js/set.js:610-666`），双份解码合成。

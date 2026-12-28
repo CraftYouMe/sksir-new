@@ -78,11 +78,31 @@
         }, 0);
     }
 
+    function scheduleSearchUiLoad() {
+        runAfterFirstPaint(function () {
+            if (typeof window.loadDeferredScript !== "function") return;
+            window.loadDeferredScript("nav-search-ui", "./js/search-ui.js").catch(function (error) {
+                console.warn("Search UI failed to load", error);
+            });
+        }, 120);
+    }
+
+    function scheduleSettingsWarmup() {
+        runAfterLoadIdle(function () {
+            if (typeof window.ensureSettingsResourcesLoaded !== "function") return;
+            window.ensureSettingsResourcesLoaded().catch(function (error) {
+                console.warn("Settings resources warmup failed", error);
+            });
+        }, 1200);
+    }
+
     function start() {
         var quickLaunchReady = typeof window.prepareQuickLaunchForBoot === "function"
             ? window.prepareQuickLaunchForBoot()
             : Promise.resolve();
         markFirstScreenVisible(quickLaunchReady);
+        scheduleSearchUiLoad();
+        scheduleSettingsWarmup();
         scheduleNavSitesLoad();
         scheduleWelcomeToast();
         scheduleUpdateCheck();

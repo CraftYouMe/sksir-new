@@ -164,7 +164,7 @@ var navSitesLoadPromise = null;
 var navStatusLoadPromise = null;
 var settingsLoadPromise = null;
 var wallpaperSettingsLoadPromise = null;
-var sksirAssetBase = window.sksirAssetBase || "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.1/";
+var sksirAssetBase = window.sksirAssetBase || "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.2/";
 
 function getVersionedAssetUrl(src) {
     if (!src || !/^(?:\.\/|\/(?!\/))/.test(src)) return src;
@@ -364,14 +364,6 @@ window.ensureSettingsResourcesLoaded = ensureSettingsResourcesLoaded;
 window.ensureWallpaperSettingsLoaded = ensureWallpaperSettingsLoaded;
 window.isMobileNavPriorityViewport = isMobileNavPriorityViewport;
 
-// Warm the settings assets without waiting for them during first-screen rendering.
-setTimeout(function () {
-    ensureSettingsResourcesLoaded().catch(function (error) {
-        // The first open path can reuse or retry this request.
-        console.warn("Settings resources warmup failed", error);
-    });
-}, 0);
-
 function scheduleWelcomeToast() {
     runAfterFirstPaint(function () {
         var updatedVersion = getAutomaticUpdateVersion();
@@ -500,7 +492,7 @@ function scheduleUpdateCheck() {
     if (!window.fetch || !window.Promise) return;
     if (!/^https?:$/.test(window.location.protocol)) return;
 
-    runAfterFirstPaint(function () {
+    runAfterLoadIdle(function () {
         var versionElement = document.getElementById("app-version");
         if (!versionElement) return;
 
@@ -538,7 +530,7 @@ function scheduleUpdateCheck() {
         }).catch(function (error) {
             console.warn("Update check failed", error);
         });
-    }, 650);
+    }, 1800);
 }
 
 function getRunningAppVersion(versionElement) {

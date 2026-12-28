@@ -114,7 +114,10 @@ function validate(data) {
     deriveCategories(data.sites.filter((site) => site.group === group.name));
   });
 
-  if (fs.readFileSync(runtimePath, "utf8") !== serializeRuntimeJs(data)) {
+  // Compare line-ending-insensitively: Windows checkouts with autocrlf=true
+  // rewrite the working tree with CRLF without changing the file content.
+  const runtimeSource = fs.readFileSync(runtimePath, "utf8").replace(/\r\n/g, "\n");
+  if (runtimeSource !== serializeRuntimeJs(data)) {
     issue(errors, "data/sites.js", "stale runtime artifact; run migrate-sites.js --generate-runtime");
   }
 

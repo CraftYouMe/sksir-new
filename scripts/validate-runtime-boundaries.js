@@ -80,7 +80,6 @@ const requiredScripts = [
   "./js/search-engines.js",
   "./js/set.js",
   "./js/quick-launch.js",
-  "./js/search-ui.js",
   "./js/bootstrap.js"
 ];
 let previousPosition = stylesheet;
