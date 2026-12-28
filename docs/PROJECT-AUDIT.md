@@ -2,27 +2,19 @@
 
 > 本文是项目当前状态的汇总文档。技术约束以根目录 `AGENTS.md` 为准，用户使用与日常命令以 `README.md` 为准。
 
-审计日期：2026-08-15
-本地版本：`2026.08.15.1`
-审计基准：发布提交 `d233238`（基于 `8822ffb`）
+审计日期：2026-12-28
+本地版本：`2026.08.16.1`
+审计基准：发布提交 `ae93e10`（2026-08-16，基于 `2026.08.16.1` 发布流程），工作区干净
 
 ## 1. 当前结论
 
-- 工作区开始审计时干净，没有待保留的用户修改。
-- `node scripts\check.js` 通过，当前检查项全部通过。
-- `git diff --check` 通过。
-- `data/sites.json` 可正常解析，包含 6 个分组、86 个站点；校验报告中的 11 个跨分组重复网址属于允许的重复入口，不是错误。
-- `data/changelog.js` 为生成文件，当前包含 286 条有效记录；不得手工修改。
-- 本轮新增浏览器扩展本地适配层，并调整共用运行时以支持本地资源基址、扩展 API 地址和 favicon 缓存；扩展首屏搜索框保持稳定，并对本地壁纸增加首屏预加载。
-
-### 本轮界面审计建议
-
-- 已落地：为壁纸失败和本地资源暂不可用场景增加柔和的渐变底色，避免玻璃面板失去层次后只剩单一深灰背景。
-- 已落地：快捷入口与“添加快捷入口”统一提升到 36px，并补齐添加按钮的键盘 focus 状态；后续真实设备验收仍需重点观察窄屏横向空间和触控误触。
-- 已落地：快捷入口在窄屏及入口较多时自动换行，设置中心移动端分栏点击区域提升到 42px，减少横向溢出并改善触控命中。
-- P1：继续合并 `css/style.css` 与 `css/settings.css` 中历史遗留的重复覆盖层，保留最终规则后再删除旧规则，降低后续修改出现级联冲突的风险。
-- P1：发布前补做壁纸加载失败、字体加载失败和远程图标超时场景，确认 fallback 视觉与首屏可交互状态都能独立成立。
-- P2：以 320px、375px、412px 和 1280px 四个宽度复核设置中心、收藏中心和快捷入口，重点检查文字换行、底部安全区和横向滚动。
+- 工作区干净，没有待保留的用户修改；`git diff --check` 通过。
+- `node scripts\check.js` 36 项检查全部通过；`data/changelog.js` 校验为 288 条有效记录。
+- `data/sites.json` 可正常解析，包含 6 个分组、86 个站点；运行时 `data/sites.js` 为 6 个 tab、86 个条目，两者一致。校验报告中的跨分组重复网址属于允许的重复入口，不是错误。
+- `data/app-version.json`、`index.html` 页脚版本与 OSS 资源路径统一为 `2026.08.16.1`。
+- 本轮完成安全、性能与代码质量三路静态审计，发现 3 个高危问题（搜索引擎右键菜单存储型 XSS、脚本跨域加载无 SRI/CSP、“奖励”分组口令硬编码且数据随包下发）、若干中危 SSRF/接口与隐私问题，以及首屏性能与 CSS 债务问题；清单见第 8 节。
+- 2026-12-28 已修复并随 `2026.12.28.1` 发布：H1（搜索引擎 key 白名单 + 右键菜单去 `innerHTML`）、M3（接口检测仅放行 80/443 端口）、M5 部分（HSTS 与 `X-Frame-Options` 响应头，完整 CSP 待后续）、M6（Cookie 统一 `SameSite=Lax`，HTTPS 下 `Secure`）。其余项仍待办。
+- 文档滞后已在本轮修正：旧版记录的 `2026.08.15.1`、286 条更新日志和 `d233238` 基准均已更新。
 
 浏览器扩展是独立的 Manifest V3 交付物：源码在 `extension/`，构建产物默认在项目同级的 `sksir-new-extension/`，不混入网站部署目录。
 
@@ -47,6 +39,8 @@
 - 当前入口包含 9 个外部 `defer` JavaScript 模块：jQuery、主流程、存储、快捷入口数据、搜索引擎、设置/搜索基础逻辑、快捷入口交互、搜索 UI 和启动调度。
 - 收藏运行时数据 `data/sites.js`、收藏渲染器、状态检测样式/脚本、远程图标和更新日志不加入首页首屏资源链，按需或分批加载。
 - `bootstrap.js` 负责首屏揭示，以及首屏完成后的低优先级任务调度。
+- 首屏揭示挂在 `DOMContentLoaded`，因此被 9 个 defer 脚本整体门控；jQuery（89KB）位于链首。壁纸由 `js/set.js` 的 `startBgImgInit()` 经 JS 启动，HTML 层无 `src`/`preload`。
+- 远程图标缓存层缺失：`js/nav-render.js`、`js/quick-launch.js`、`js/set.js` 都判断 `window.SksirIconCache`，但网站运行时从未定义该对象（仅 `extension/icon-cache.js` 有实现），实际全部退化为直接设置 `img.src`，分批加载逻辑不生效。
 
 ### JavaScript 职责
 
@@ -93,7 +87,7 @@ jQuery 仍保留在生产依赖中，当前采用渐进迁移，不为删除依�
 - 收藏中心显示行数合法范围为 1 至 6，键名为 `sksir-bookmark-visible-rows`，损坏或缺失时回退 6 行。
 - 设置中心使用统一玻璃分类工具栏；关于页包含本站信息和按需加载的更新日志。
 - 壁纸、性能模式、iOS Safari 高度/安全区规则和 `sw.js` 退役策略属于稳定边界，修改前必须先阅读 `AGENTS.md`。
-- `奖励` 只是前端隐藏分组，不是安全隔离，未经确认不得移动到公开分组。
+- `奖励` 只是前端隐藏分组，不是安全隔离，未经确认不得移动到公开分组。2026-12-28 审计确认：口令明文硬编码在 `js/main.js`（`"mypassword"`），分组 11 个条目随 `data/sites.js`/`data/sites.json` 公开下发，解锁前已存在于 DOM（仅 `visibility:hidden`）。搜索与收藏搜索已正确排除该分组，但数据本身无法隐藏；若内容需要保密，必须改为服务端按口令下发，不能继续随公开数据文件发布。
 
 ## 5. 历史实施摘要
 
@@ -107,6 +101,9 @@ jQuery 仍保留在生产依赖中，当前采用渐进迁移，不为删除依�
 | 2026-08-02 | 完成收藏/设置悬浮工具栏、卡片密度、拖动落点、设置中心滚动和收藏显示行数调整。当前版本为 `2026.08.02.14`。 |
 | 2026-08-03 | 完成 Chromium 扩展本地化构建、启动接管、浏览器启动页适配、favicon 本地缓存、首屏搜索框稳定渲染、本地壁纸预加载、搜索聚焦态白色背景/深色图标、搜索进出状态类、首次加载取消过渡优先级、关闭状态帧、背景模糊恢复过渡、收藏中心背景聚焦效果、快捷入口拖动残影和设置选项字体统一修复；本轮补齐扩展设置选项字号，并精修首页 fallback 背景与快捷入口触控/焦点状态。当前版本为 `2026.08.03.15`。 |
 | 2026-08-15 | 完成 P1/P2 首轮界面优化：快捷入口窄屏自动换行，移动端设置分栏触控区域提升至 42px，减少横向溢出并改善触控命中。当前版本为 `2026.08.15.1`。 |
+| 2026-08-16 | 发布 `2026.08.16.1`（浅色设置工具栏对齐等），基准提交 `ae93e10`。 |
+| 2026-12-28 | 完成安全、性能、代码质量三路静态审计，发现 3 个高危、多个中危问题与首屏性能瓶颈；修正本文档版本与更新日志条数滞后。纯文档审计，不部署、不递增版本。 |
+| 2026-12-28 | 修复 H1（搜索引擎 key 白名单与右键菜单 `innerHTML` 注入）、M3（`/api/check` 仅放行 80/443 端口）、M5 部分（vercel.json 增加 HSTS 与 `X-Frame-Options`）、M6（Cookie 统一 `SameSite=Lax`，HTTPS 下 `Secure`）；版本递增至 `2026.12.28.1`。 |
 
 历史阶段说明、重复的发布说明和旧的重构实施手册已删除；用户可见的更新历史仍由 `data/changelog.js` 生成并在设置中心展示。
 
@@ -144,3 +141,59 @@ jQuery 仍保留在生产依赖中，当前采用渐进迁移，不为删除依�
 - `docs/baseline/phase1/README.md`
 
 以后新增结构性审计时更新本文；不要重新创建按 Phase、版本或单次发布拆分的重复说明文件。
+
+## 8. 2026-12-28 审计发现（待处理清单）
+
+以下结论来自静态代码审计与本地复验；标注“需实机/线上确认”的项不能用静态检查替代。
+随 `2026.12.28.1` 已修复：H1、M3、M6，以及 M5 中的 HSTS 与 `X-Frame-Options`（完整 CSP 因内联脚本需 nonce/hash 改造，未纳入本轮）。
+
+### 高危
+
+| 编号 | 问题 | 位置 | 修复方向 |
+| --- | --- | --- | --- |
+| H1 | 搜索引擎右键菜单存储型 XSS：`key` 未转义直接拼入 `innerHTML`，`sanitizeList` 只校验 `url` 不校验 `key`；key 来自 cookie `se_list`，导入配置时原样写入 | `js/search-engines.js:38-54,271-274`；`js/settings.js:477-479` | 已修复（`2026.12.28.1`）：key 做正整数白名单，非法 key 重编号；菜单改 `createElement` + `setAttribute` |
+| H2 | 全部应用脚本跨域加载自 OSS bucket，无 SRI、无 CSP 兜底；bucket 与博客图片共用，写入面大 | `index.html:458,503-511`；`js/main.js:167-179` | 为版本化静态脚本加 SRI；`vercel.json` 增加 CSP；或把 JS 迁回同源 |
+| H3 | “奖励”分组口令硬编码、条目随公开数据下发，仅 CSS 隐藏 | `js/main.js:705`；`data/sites.js`（奖励 tab）；`data/sites.json` | 隐藏分组不进入公开数据文件；口令校验移至服务端 |
+
+### 中危
+
+- M1 SSRF TOCTOU：`api/check.js:186-209` DNS 校验与 `fetch` 各自解析，存在 DNS 重绑定窗口；需固定解析结果到连接层。
+- M2 IPv6 黑名单不完整（已实测）：`::ffff:7f00:1`、`::127.0.0.1`、`64:ff9b::/96`（NAT64）、`2002::/16`（6to4）均可绕过，见 `api/check.js:113-130`。
+- M3 白名单只比对主机名，无端口/路径限制（`api/check.js:161-194`），数据中存在 `vip.aqdm327.com:20844` 非标端口条目。端口限制已修复（`2026.12.28.1`，仅放行 80/443）；路径约束未做。
+- M4 `/api/check`、`/api/bing` 无鉴权、无限流；403/200 差异可枚举白名单（含隐藏分组成员）。
+- M5 缺 CSP / HSTS / 防点击劫持头（`vercel.json` 仅有缓存与 Referrer-Policy 等）。HSTS 与 `X-Frame-Options: DENY` 已修复（`2026.12.28.1`）；完整 CSP 因 3 段内联脚本需 nonce/hash 改造，未纳入本轮。
+- M6 搜索相关 cookie 无 `Secure`/`SameSite`，且 cookie 值决定搜索表单 `action`（`js/set.js:855-862`），可劫持搜索到钓鱼 URL。已修复（`2026.12.28.1`）：`Cookies.defaults` 统一 `SameSite=Lax`，HTTPS 下 `Secure`。
+- M7 搜索建议走 JSONP（`js/search-ui.js:336-388`），第三方响应以脚本形式在本域执行，无法加 SRI；建议改同源代理或移除。
+- M8 `vercel.json` 给 `/data/*.js` 设一年 `immutable`，撤销恶意域名后浏览器缓存不会失效。
+- M9 设置导入只校验结构不校验内容（`js/settings.js:396-448`），放大 H1/M6。
+
+### 性能（首屏目标约 0.5s）
+
+- P0-1 首屏揭示挂在 `DOMContentLoaded`，被 9 个 defer 脚本（合计 264KB，gzip≈74KB）整体门控，再加 160ms 最短遮罩与 280ms 淡出（`index.html:503-511`；`js/bootstrap.js:32-67,100-104`）。
+- P0-2 壁纸由 JS 启动，`<img id="bg">` 无 `src`、无 `preload`（`index.html:519`；`js/set.js:646-693,741`），LCP 风险最高。
+- P0-3 `settings.css`（138KB）与 `settings.js` 在 `setTimeout 0` 预热，时机等同首屏（`js/main.js:238-260,368-373`）。
+- P0-4 `style.css` 全量阻塞渲染（174KB / 838 个规则块），内联 boot CSS 无法提前 FCP。
+- P1 远程图标未延迟未分批（`SksirIconCache` 缺失，见第 3 节）；快捷入口前 5 个图标 `eager` + `fetchpriority=high`。
+- P1 更新检查在首屏后 650ms 触发，版本更高即 `location.replace` 整页重载（`js/main.js:499-542,583-613`）。
+- P1 MiSans-UI 98KB preload + `font-display: swap`，首访必然 FOUT；子集仅约 600 字符，动态文本可能混排。
+- P1 jQuery 89KB 占首屏 JS 约 42%，且 `js/main.js:129-162` 时钟与 `index.html:534-552` 内联时钟功能重复。
+- P1 iOS 壁纸被同时用作 `<img>` 与 `background-image`（`css/style.css:4329,4356,4370`；`js/set.js:610-666`），双份解码合成。
+- P2 CSS 债务：`style.css` 113 组重复选择器、74 处 `!important`；`settings.css` 126 组重复选择器。
+- 需实机/线上确认：OSS 是否返回 gzip/br；真实 FCP/LCP 与长任务；iPhone Safari 键盘收起后 `--app-height` 抖动；backdrop-filter 在 iOS 滚动/键盘期的帧率（iOS 被排除在自动降级之外，`index.html:243-263`）。
+
+### 代码质量与维护
+
+- `index.html:271-273` 在 head 判断 `window.jQuery` 设置 `jQuery.fx.off`，但 jQuery 是 defer 加载，性能模式对 jQuery 动画不生效。
+- `scripts/check.js` 未覆盖 `scripts/preflight.js`、`extension/background.js`；`package.json` 无 test/lint 脚本。
+- `tools/bookmark-editor/editor.js:144,165,172` 使用 `confirm`/`alert`，且依赖 `/api/sites`、`/api/validate`、`/api/save`，而 `api/` 下只有 `check.js`、`bing.js`，该工具在当前部署下不可用。
+- `.gitignore` 仅两行，未忽略 `backups/`。
+- 版本目录硬编码在 `js/main.js:167`、`js/set.js:470-483`；`window.sksirAssetBase` 等变量全仓库未定义，更新日志走 Vercel 相对路径，与其它资源的 OSS 路径不一致。
+
+### 本轮已确认无问题的项
+
+- `vercel.json` 无过度宽松 CORS、无 `rewrites`；`/`、`/index.html`、`/sw.js`、`/data/app-version.json`、`/api/check` 缓存策略合理。
+- `sw.js` 仅注销历史 SW 并清理 `nav-cache-`，符合 AGENTS.md 退役策略。
+- 扩展 `manifest.json` 权限最小（`permissions: []`，`host_permissions` 仅 `https://sksir.top/*` 且有实际用途）。
+- 前端其余 DOM 注入面（搜索建议渲染、收藏搜索、快捷入口、书签编辑器）均使用 `createElement` + `textContent`，未发现除 H1 外的注入点。
+- 仓库无硬编码凭证；`data/sites.*` 无密钥与内网地址。
+- 输入框字号无低于 16px 的规则（6 处小字号均属标签、徽标与关闭按钮，非输入控件）。

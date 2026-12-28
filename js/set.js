@@ -163,6 +163,11 @@
 	return init(function () {});
 }));
 
+// 本机设置 Cookie 统一加上安全项：HTTPS 下启用 Secure，全部用 SameSite=Lax。
+// 生产为 HTTPS；本地预览或不是 https 的访问不下发 Secure，以免本地开发失效。
+Cookies.defaults.sameSite = "Lax";
+Cookies.defaults.secure = typeof location !== "undefined" && location.protocol === "https:";
+
 /*
 作者:D.Young
 日期：2019-07-26
@@ -467,20 +472,20 @@ function scheduleKeywordReminder(delay) {
  */
 var bg_img_preinstall = {
     "type": "1",
-    "path": window.sksirDefaultWallpaper || "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.16.1/icon/background1.webp",
+    "path": window.sksirDefaultWallpaper || "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.1/icon/background1.webp",
 };
 var bgImgStorageKey = "sksir-bg-img";
 
 var bg_img_pictures = window.sksirWallpaperPictures || [
-    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.16.1/icon/background1.webp',
-    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.16.1/icon/background-image2.webp',
-    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.16.1/icon/background-image3.webp',
-    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.16.1/icon/background-image4.webp',
-    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.16.1/icon/background-image5.webp',
-    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.16.1/icon/background-image6.webp'
+    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.1/icon/background1.webp',
+    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.1/icon/background-image2.webp',
+    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.1/icon/background-image3.webp',
+    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.1/icon/background-image4.webp',
+    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.1/icon/background-image5.webp',
+    'https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.1/icon/background-image6.webp'
 ];
 
-var bgImgResponsiveBase = window.sksirWallpaperAssetBase || "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.08.16.1/wallpaper/responsive/";
+var bgImgResponsiveBase = window.sksirWallpaperAssetBase || "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.1/wallpaper/responsive/";
 var bgImgMobileMedia = window.matchMedia
     ? window.matchMedia("(max-width: 720px)")
     : null;

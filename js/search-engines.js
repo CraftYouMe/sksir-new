@@ -35,20 +35,51 @@
     }
   }
 
+  function isPositiveIntegerKey(value) {
+    return /^\+?[1-9][0-9]*$/.test(String(value));
+  }
+
+  function canonicalKey(key) {
+    return String(parseInt(key, 10));
+  }
+
+  function nextFreeKey(usedKeys) {
+    var candidate = 1;
+    while (usedKeys[String(candidate)]) candidate += 1;
+    return String(candidate);
+  }
+
+  function buildSafeEngine(engine, url) {
+    return {
+      id: engine.id,
+      title: String(engine.title || url),
+      url: url,
+      name: String(engine.name || "q"),
+      icon: String(engine.icon || "iconfont icon-wangluo")
+    };
+  }
+
   function sanitizeList(engines) {
     var safe = {};
     if (!engines || typeof engines !== "object") return safe;
-    Object.keys(engines).forEach(function (key, index) {
+    var rawKeys = Object.keys(engines);
+    var usedKeys = {};
+    rawKeys.forEach(function (key) {
+      var engine = engines[key];
+      var url = engine && normalizeHttpUrl(engine.url);
+      if (!url || !isPositiveIntegerKey(key)) return;
+      var safeKey = canonicalKey(key);
+      safe[safeKey] = buildSafeEngine(engine, url);
+      usedKeys[safeKey] = true;
+    });
+    rawKeys.forEach(function (key) {
+      if (isPositiveIntegerKey(key)) return;
       var engine = engines[key];
       var url = engine && normalizeHttpUrl(engine.url);
       if (!url) return;
-      safe[key] = {
-        id: engine.id,
-        title: String(engine.title || url),
-        url: url,
-        name: String(engine.name || "q"),
-        icon: String(engine.icon || "iconfont icon-wangluo")
-      };
+      var safeKey = nextFreeKey(usedKeys);
+      usedKeys[safeKey] = true;
+      safe[safeKey] = buildSafeEngine(engine, url);
     });
     return safe;
   }
@@ -266,12 +297,22 @@
     return menu;
   }
 
+  function createMenuButton(className, value, label) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = className;
+    button.setAttribute("value", value);
+    button.textContent = label;
+    return button;
+  }
+
   function showEngineContextMenu(key, anchor, point) {
     var menu = contextMenu();
-    menu.innerHTML =
-      '<button type="button" class="edit_se" value="' + key + '">编辑</button>' +
-      '<button type="button" class="toggle_se_hidden" value="' + key + '">' + (isHidden(key) ? "取消隐藏" : "隐藏") + '</button>' +
-      '<button type="button" class="delete_se danger" value="' + key + '">删除</button>';
+    menu.replaceChildren(
+      createMenuButton("edit_se", key, "编辑"),
+      createMenuButton("toggle_se_hidden", key, isHidden(key) ? "取消隐藏" : "隐藏"),
+      createMenuButton("delete_se danger", key, "删除")
+    );
     var rect = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
     var x = point ? point.x : (rect ? rect.right - 160 : 8);
     var y = point ? point.y : (rect ? rect.bottom + 6 : 8);

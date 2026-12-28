@@ -183,6 +183,11 @@ async function assertSafeTarget(targetUrl) {
     throw Object.assign(new Error("Host is not in navigation data"), { statusCode: 403 });
   }
 
+  const allowedPorts = new Set(["", "80", "443"]);
+  if (!allowedPorts.has(targetUrl.port)) {
+    throw Object.assign(new Error("Port not allowed"), { statusCode: 403 });
+  }
+
   const records = await dns.lookup(hostname, {
     all: true,
     verbatim: true
