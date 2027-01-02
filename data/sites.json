@@ -56,7 +56,7 @@
       "group": "常用",
       "category": "影音娱乐",
       "description": "视频弹幕社区",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/bilibili.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/bilibili.webp",
       "statusCheck": false
     },
     {
@@ -66,7 +66,7 @@
       "group": "常用",
       "category": "AI工具",
       "description": "AI 对话助手",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/chatgpt.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/chatgpt.webp",
       "statusCheck": false
     },
     {
@@ -76,7 +76,7 @@
       "group": "常用",
       "category": "AI工具",
       "description": "国产 AI 助手",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/deepseek.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/deepseek.webp",
       "statusCheck": false
     },
     {
@@ -86,7 +86,7 @@
       "group": "常用",
       "category": "AI工具",
       "description": "AI 模型入口",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/vite.svg"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/icon/vite.svg"
     },
     {
       "id": "age",
@@ -95,7 +95,7 @@
       "group": "常用",
       "category": "影音娱乐",
       "description": "稳定番剧入口",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/age.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/age.webp",
       "statusCheck": false
     },
     {
@@ -104,18 +104,10 @@
       "url": "https://www.bimiacg.icu/",
       "group": "常用",
       "category": "影音娱乐",
-      "description": "高清番剧站",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/bimi.webp",
-      "statusCheck": false
-    },
-    {
-      "id": "tvtv-cc",
-      "name": "影视森林",
-      "url": "https://www.tvtv.cc/",
-      "group": "常用",
-      "category": "影音娱乐",
-      "description": "影视聚合导航",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/yssl.webp"
+      "description": "已阵亡",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/bimi.webp",
+      "statusCheck": false,
+      "hidden": true
     },
     {
       "id": "github",
@@ -124,7 +116,7 @@
       "group": "常用",
       "category": "开发部署",
       "description": "代码托管平台",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/github.png"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/icon/github.png"
     },
     {
       "id": "vercel",
@@ -133,7 +125,7 @@
       "group": "常用",
       "category": "开发部署",
       "description": "前端部署平台",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/vercel.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/vercel.webp"
     },
     {
       "id": "railway",
@@ -142,7 +134,7 @@
       "group": "常用",
       "category": "开发部署",
       "description": "云端部署平台",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/railway.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/railway.webp"
     },
     {
       "id": "blog",
@@ -151,7 +143,7 @@
       "group": "常用",
       "category": "开发部署",
       "description": "个人博客",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/blog.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/blog.webp"
     },
     {
       "id": "deepl",
@@ -160,7 +152,7 @@
       "group": "常用",
       "category": "实用工具",
       "description": "高质量翻译",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/deepl.png"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/icon/deepl.png"
     },
     {
       "id": "uu-tools",
@@ -169,7 +161,7 @@
       "group": "常用",
       "category": "实用工具",
       "description": "在线工具合集",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/uutools.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/uutools.webp"
     },
     {
       "id": "hero-sms",
@@ -178,17 +170,17 @@
       "group": "常用",
       "category": "实用工具",
       "description": "虚拟号码接码",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/herosms.png",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/icon/herosms.png",
       "statusCheck": false
     },
     {
-      "id": "fixunlink-com",
-      "name": "全球通",
-      "url": "https://fixunlink.com/",
+      "id": "mojieapp",
+      "name": "魔戒VPN",
+      "url": "https://mojie.app",
       "group": "常用",
       "category": "实用工具",
       "description": "网络代理入口",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/quanqiu.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/mojie.png",
       "statusCheck": false
     },
     {
@@ -198,16 +190,16 @@
       "group": "常用",
       "category": "创作社区",
       "description": "插画社区",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/pixiv.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/pixiv.webp"
     },
     {
       "id": "yinhuadm-one",
       "name": "樱花动漫",
-      "url": "https://www.yinhuadm.one/",
+      "url": "https://www.yinhuadm.me/",
       "group": "常用",
       "category": "影音娱乐",
       "description": "番剧备用站",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/sakura.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/sakura.webp"
     },
     {
       "id": "age-2",
@@ -216,7 +208,7 @@
       "group": "影音",
       "category": "番剧动漫",
       "description": "稳定番剧入口",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/age.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/age.webp"
     },
     {
       "id": "bimiacg-icu-2",
@@ -225,7 +217,8 @@
       "group": "影音",
       "category": "番剧动漫",
       "description": "高清番剧站",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/bimi.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/bimi.webp",
+      "hidden": true
     },
     {
       "id": "omofun",
@@ -234,25 +227,16 @@
       "group": "影音",
       "category": "番剧动漫",
       "description": "移动端较快",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/omofun.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/omofun.webp"
     },
     {
       "id": "yinhuadm-one-2",
       "name": "樱花动漫",
-      "url": "https://www.yinhuadm.one/",
+      "url": "https://www.yinhuadm.me/",
       "group": "影音",
       "category": "番剧动漫",
       "description": "番剧备用站",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/sakura.webp"
-    },
-    {
-      "id": "tvtv-cc-2",
-      "name": "影视森林",
-      "url": "https://www.tvtv.cc/",
-      "group": "影音",
-      "category": "在线影视",
-      "description": "影视聚合导航",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/yssl.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/sakura.webp"
     },
     {
       "id": "libvio",
@@ -261,7 +245,7 @@
       "group": "影音",
       "category": "在线影视",
       "description": "剧集网盘资源",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/LIBOVIO.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/LIBOVIO.webp"
     },
     {
       "id": "mtyy1-cc",
@@ -270,7 +254,7 @@
       "group": "影音",
       "category": "在线影视",
       "description": "影视在线播放",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/mtyy.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/mtyy.webp"
     },
     {
       "id": "findno",
@@ -279,25 +263,7 @@
       "group": "影音",
       "category": "在线影视",
       "description": "海外剧集入口",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/findno.webp"
-    },
-    {
-      "id": "auete",
-      "name": "AUETE",
-      "url": "https://auete.pro/",
-      "group": "影音",
-      "category": "在线影视",
-      "description": "高清影视入口",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/auete.webp"
-    },
-    {
-      "id": "555",
-      "name": "555影视",
-      "url": "https://www.555yy3.com/",
-      "group": "影音",
-      "category": "在线影视",
-      "description": "影视备用站",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/555yy3.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/findno.webp"
     },
     {
       "id": "kox",
@@ -306,7 +272,7 @@
       "group": "影音",
       "category": "漫画阅读",
       "description": "免费漫画站",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/kox.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/kox.webp"
     },
     {
       "id": "iloveimg",
@@ -315,7 +281,7 @@
       "group": "工具",
       "category": "图片处理",
       "description": "图片批量处理",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/iloveimg.png"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/icon/iloveimg.png"
     },
     {
       "id": "ai",
@@ -333,7 +299,7 @@
       "group": "工具",
       "category": "图片处理",
       "description": "图片 PDF 压缩",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/docsmall.png"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/icon/docsmall.png"
     },
     {
       "id": "cdkm",
@@ -342,7 +308,7 @@
       "group": "工具",
       "category": "文件处理",
       "description": "在线文件转换",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/cdkm.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/cdkm.webp"
     },
     {
       "id": "rename-tools-zh",
@@ -360,7 +326,7 @@
       "group": "工具",
       "category": "文件处理",
       "description": "多格式在线转换",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/office.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/office.webp"
     },
     {
       "id": "fontello",
@@ -369,7 +335,7 @@
       "group": "工具",
       "category": "图标素材",
       "description": "图标字体生成",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/fontello.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/fontello.webp"
     },
     {
       "id": "font-awesome",
@@ -378,7 +344,7 @@
       "group": "工具",
       "category": "图标素材",
       "description": "常用图标库",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/fontswesome.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/fontswesome.webp"
     },
     {
       "id": "icons8",
@@ -387,7 +353,7 @@
       "group": "工具",
       "category": "图标素材",
       "description": "图标插画素材",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/icons8.png"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/icon/icons8.png"
     },
     {
       "id": "iconfont",
@@ -396,7 +362,7 @@
       "group": "工具",
       "category": "图标素材",
       "description": "阿里图标库",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/iconfont.png"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/icon/iconfont.png"
     },
     {
       "id": "flaticon",
@@ -405,7 +371,7 @@
       "group": "工具",
       "category": "图标素材",
       "description": "图标素材库",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/flaticon.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/flaticon.webp"
     },
     {
       "id": "icomoon",
@@ -414,7 +380,7 @@
       "group": "工具",
       "category": "图标素材",
       "description": "图标字体合并",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/icomoon.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/icomoon.webp"
     },
     {
       "id": "tunemymusic",
@@ -423,7 +389,7 @@
       "group": "工具",
       "category": "音乐工具",
       "description": "歌单迁移工具",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/tunemymusic.png"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/icon/tunemymusic.png"
     },
     {
       "id": "adguard",
@@ -432,7 +398,7 @@
       "group": "收藏",
       "category": "软件服务",
       "description": "广告拦截工具",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/adguard.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/adguard.webp"
     },
     {
       "id": "bitwarden",
@@ -441,7 +407,7 @@
       "group": "收藏",
       "category": "软件服务",
       "description": "密码管理器",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/bitwarden.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/bitwarden.webp"
     },
     {
       "id": "pixpin",
@@ -450,7 +416,7 @@
       "group": "收藏",
       "category": "软件服务",
       "description": "截图贴图工具",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/pixpin2.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/pixpin2.webp"
     },
     {
       "id": "hero-sms-2",
@@ -459,7 +425,7 @@
       "group": "收藏",
       "category": "软件服务",
       "description": "虚拟号码接码",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/herosms.png",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/icon/herosms.png",
       "statusCheck": false
     },
     {
@@ -469,7 +435,7 @@
       "group": "收藏",
       "category": "软件服务",
       "description": "Steam 加速工具",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/WattToolkit.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/WattToolkit.webp"
     },
     {
       "id": "uu-tools-2",
@@ -478,7 +444,7 @@
       "group": "收藏",
       "category": "软件服务",
       "description": "在线工具合集",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/uutools.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/uutools.webp"
     },
     {
       "id": "chatgpt-2",
@@ -487,7 +453,7 @@
       "group": "收藏",
       "category": "AI工具",
       "description": "AI 对话助手",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/chatgpt.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/chatgpt.webp",
       "statusCheck": false
     },
     {
@@ -497,7 +463,7 @@
       "group": "收藏",
       "category": "AI工具",
       "description": "微软 AI 助手",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/copilot.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/copilot.webp"
     },
     {
       "id": "claude",
@@ -506,7 +472,7 @@
       "group": "收藏",
       "category": "AI工具",
       "description": "长文本 AI 助手",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/claude.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/claude.webp",
       "statusCheck": false
     },
     {
@@ -516,7 +482,7 @@
       "group": "收藏",
       "category": "AI工具",
       "description": "API Key 管理",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/chatgpt.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/chatgpt.webp",
       "statusCheck": false
     },
     {
@@ -526,7 +492,7 @@
       "group": "收藏",
       "category": "开发部署",
       "description": "代码托管平台",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/github.png"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/icon/github.png"
     },
     {
       "id": "vercel-2",
@@ -535,7 +501,7 @@
       "group": "收藏",
       "category": "开发部署",
       "description": "前端部署平台",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/vercel.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/vercel.webp"
     },
     {
       "id": "railway-2",
@@ -544,7 +510,7 @@
       "group": "收藏",
       "category": "开发部署",
       "description": "云端部署平台",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/railway.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/railway.webp"
     },
     {
       "id": "steam",
@@ -553,7 +519,7 @@
       "group": "收藏",
       "category": "游戏账号",
       "description": "游戏平台商店",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/steam.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/steam.webp"
     },
     {
       "id": "escapefromtarkov-com",
@@ -562,7 +528,7 @@
       "group": "收藏",
       "category": "游戏账号",
       "description": "游戏官网入口",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/takefu.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/takefu.webp",
       "statusCheck": false
     },
     {
@@ -572,7 +538,7 @@
       "group": "收藏",
       "category": "游戏账号",
       "description": "PUBG 账号入口",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/pubg.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/pubg.webp"
     },
     {
       "id": "minecraft",
@@ -581,7 +547,7 @@
       "group": "收藏",
       "category": "游戏账号",
       "description": "Minecraft 官网",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/minecraft.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/icon/minecraft.webp"
     },
     {
       "id": "arkgacha",
@@ -590,7 +556,7 @@
       "group": "收藏",
       "category": "游戏账号",
       "description": "方舟抽卡分析",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/arkgacha.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/arkgacha.webp"
     },
     {
       "id": "pixiv-2",
@@ -599,7 +565,7 @@
       "group": "收藏",
       "category": "社区学习",
       "description": "插画社区",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/pixiv.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/pixiv.webp"
     },
     {
       "id": "iplaysoft-com",
@@ -608,7 +574,7 @@
       "group": "收藏",
       "category": "社区学习",
       "description": "软件资源资讯",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/iplaysoft.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/iplaysoft.webp"
     },
     {
       "id": "zh-khanacademy-org",
@@ -617,7 +583,7 @@
       "group": "收藏",
       "category": "社区学习",
       "description": "公益学习平台",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/khanacademy.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/khanacademy.webp"
     },
     {
       "id": "pubscholar",
@@ -626,7 +592,7 @@
       "group": "收藏",
       "category": "社区学习",
       "description": "公益学术检索",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/pubscholar.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/pubscholar.webp"
     },
     {
       "id": "reshacker",
@@ -707,7 +673,7 @@
       "group": "装机",
       "category": "装机必备",
       "description": "装机软件合集",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/kaihuang.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/kaihuang.webp"
     },
     {
       "id": "tbtool-cn",
@@ -716,7 +682,7 @@
       "group": "装机",
       "category": "硬件检测",
       "description": "硬件检测合集",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/toolstuba.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/toolstuba.webp"
     },
     {
       "id": "amd",
@@ -725,7 +691,7 @@
       "group": "装机",
       "category": "驱动下载",
       "description": "AMD 驱动下载",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/adm.webp"
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/adm.webp"
     },
     {
       "id": "dll",
@@ -738,19 +704,19 @@
     },
     {
       "id": "pipigou719-top",
-      "name": "番剧狗 👍",
-      "url": "https://pipigou719.top",
+      "name": "番番狗",
+      "url": "https://fanjugou.com",
       "group": "奖励",
       "icon": "./img/icon/fangdiu.png",
-      "hidden": true,
-      "searchKey": "番剧狗"
+      "statusCheck": false,
+      "hidden": true
     },
     {
       "id": "mengdaow-org",
       "name": "萌道动漫",
       "url": "https://www.mengdaow.org/",
       "group": "奖励",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/mengdao.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/mengdao.webp",
       "hidden": true,
       "searchKey": "mengdao"
     },
@@ -759,7 +725,7 @@
       "name": "禁漫天堂",
       "url": "https://18comic.vip",
       "group": "奖励",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/jmcomic.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/jmcomic.webp",
       "hidden": true,
       "searchKey": "JM天堂"
     },
@@ -768,7 +734,7 @@
       "name": "BiKa",
       "url": "https://manhuabika.com/",
       "group": "奖励",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/bika.png",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/icon/bika.png",
       "hidden": true,
       "searchKey": "bika"
     },
@@ -777,7 +743,7 @@
       "name": "Pixiv",
       "url": "https://pixiv.net/",
       "group": "奖励",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/pixiv.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/pixiv.webp",
       "hidden": true,
       "searchKey": "pixiv"
     },
@@ -786,7 +752,7 @@
       "name": "E-hentai",
       "url": "https://e-hentai.org/",
       "group": "奖励",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/Ehentai.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/Ehentai.webp",
       "hidden": true,
       "searchKey": "ehentai"
     },
@@ -795,34 +761,16 @@
       "name": "CinWiKi",
       "url": "https://cin.wiki/",
       "group": "奖励",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/cinwiki.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/cinwiki.webp",
       "hidden": true,
       "searchKey": "cinwiki"
-    },
-    {
-      "id": "aqdlt",
-      "name": "AQDLT",
-      "url": "https://vip.aqdm327.com:20844",
-      "group": "奖励",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/aqdlt.png",
-      "hidden": true,
-      "searchKey": "AQDLT"
-    },
-    {
-      "id": "aq",
-      "name": "AQ发布页",
-      "url": "https://rentry.org/aqd",
-      "group": "奖励",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/icon/aqdlt.png",
-      "hidden": true,
-      "searchKey": "AQDLTFBY"
     },
     {
       "id": "haijiao-com",
       "name": "海角社区",
       "url": "https://www.haijiao.com/",
       "group": "奖励",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/haijiao.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/haijiao.webp",
       "hidden": true,
       "searchKey": "haijiao"
     },
@@ -831,7 +779,7 @@
       "name": "Xvideos",
       "url": "https://xvideos.com/",
       "group": "奖励",
-      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.4/favicon/64/xvideos.webp",
+      "icon": "https://yuanone-blog-picture.oss-cn-beijing.aliyuncs.com/sksir/2026.12.28.5/favicon/64/xvideos.webp",
       "hidden": true,
       "searchKey": "Xvideos"
     }

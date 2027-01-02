@@ -1,9 +1,24 @@
 window.SKSIR_CHANGELOG = {
-  "generatedAt": "2026-12-28T13:54:09.381Z",
+  "generatedAt": "2027-01-02T03:56:27.095Z",
   "source": "git",
   "entries": [
     {
       "hash": "本次更新",
+      "date": "2027-01-02",
+      "summary": "收藏数据更新：移除影视森林、AUETE、555影视等失效入口",
+      "details": [
+        "全球通替换为魔戒VPN",
+        "樱花动漫切换备用域名",
+        "番剧狗更新为番番狗",
+        "部分失效条目隐藏",
+        "收藏入口由 86 个精简为 80 个"
+      ],
+      "tags": [
+        "improve"
+      ]
+    },
+    {
+      "hash": "354f6e9",
       "date": "2026-12-28",
       "summary": "搜索引擎数据脚本移出首屏阻塞链",
       "details": [
